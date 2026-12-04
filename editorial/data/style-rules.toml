@@ -1,0 +1,328 @@
+# Шаблонные фразы и словари плотности для правил STY001, STY002, STY009, STY010.
+#
+# [[phrase]]: регулярное выражение Python (без учёта регистра, если не указано
+# case_sensitive = true). Ищется в тексте без кода, ссылок и HTML.
+# lang: "ru", "en" или "any". severity: "error", "warning" или "info".
+#
+# Как пополнять: добавляйте фразу, только если она встретилась в реальном
+# тексте и не несла информации. Запишите причину и замену. Слишком общий
+# шаблон даст ложные срабатывания — проверьте его через
+# `python tools/editorial/cli.py check` на всей документации.
+
+# ------------------------------------------------------------------ русский
+[[phrase]]
+lang = "ru"
+pattern = "в (современном|нашем быстро меняющемся) мире"
+severity = "error"
+reason = "вступление, которое ничего не сообщает"
+suggest = "Начните с факта о Rust или с задачи читателя."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bне секрет,? что"
+severity = "error"
+reason = "пустая связка"
+suggest = "Удалите и оставьте само утверждение."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(стоит|важно|следует|необходимо|нужно) (отметить|подчеркнуть|упомянуть),? что"
+severity = "warning"
+reason = "фраза откладывает мысль вместо того, чтобы её сказать"
+suggest = "Удалите вводную часть: «Важно отметить, что X» → «X»."
+
+[[phrase]]
+lang = "ru"
+pattern = "давайте (погрузимся|окунёмся|окунемся|разберёмся|разберемся|рассмотрим|посмотрим)"
+severity = "warning"
+reason = "разговорная связка, которая откладывает содержание"
+suggest = "Сразу покажите код или сформулируйте мысль."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bпогрузимся в\\b"
+severity = "warning"
+reason = "штамп"
+suggest = "Удалите."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bкак (известно|мы все знаем)\\b"
+severity = "warning"
+reason = "читатель-новичок может этого не знать"
+suggest = "Объясните или дайте ссылку."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(в заключение|подводя (итог|итоги)|таким образом,? мы (рассмотрели|узнали|разобрали))"
+severity = "warning"
+reason = "пересказ уже сказанного"
+suggest = "Закончите последней содержательной мыслью; итоги — в разделе упражнений."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(надеемся|надеюсь),? (что )?(этот|эта|это|данный)"
+severity = "error"
+reason = "реплика ассистента, а не текст документации"
+suggest = "Удалите."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bиграет (ключевую|важную|огромную|решающую) роль"
+severity = "warning"
+reason = "общая фраза вместо объяснения"
+suggest = "Скажите, что именно делает этот механизм."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(мощный|мощная|мощное|мощные) (инструмент|механизм|возможность|функция|средство)\\w*"
+severity = "warning"
+reason = "оценка без содержания"
+suggest = "Покажите, что инструмент делает, на примере."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bшироки(й|е|м) (спектр|круг)\\w*"
+severity = "warning"
+reason = "размытая формулировка"
+suggest = "Перечислите конкретные случаи."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(раскрыть|раскрывает|раскроет) (весь )?потенциал"
+severity = "error"
+reason = "рекламный штамп"
+suggest = "Опишите конкретную пользу."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bоткрывает (новые|широкие|безграничные) (возможности|горизонты)"
+severity = "error"
+reason = "рекламный штамп"
+suggest = "Назовите возможность."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(бесшовн|революционн|непревзойдённ|непревзойденн)\\w*"
+severity = "warning"
+reason = "рекламная лексика"
+suggest = "Замените проверяемым утверждением."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(магическ\\w+|как по волшебству|магия)\\b"
+severity = "warning"
+reason = "«магия» ничего не объясняет, а в Rust почти всё явно"
+suggest = "Объясните механизм."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(очевидно|разумеется|само собой разумеется|естественно),"
+severity = "warning"
+reason = "очевидное автору не очевидно новичку"
+suggest = "Удалите слово или объясните, почему это так."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(это|всё|все) (очень )?(просто|легко)(?=\\s*[.!,;:])"
+severity = "warning"
+reason = "оценка сложности задевает читателя, у которого не получилось"
+suggest = "Удалите оценку; покажите шаги."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bкак (мы )?уже (говорилось|говорили|упоминалось|упоминали|отмечалось|было сказано)"
+severity = "info"
+reason = "признак повтора"
+suggest = "Дайте ссылку на раздел или удалите повтор."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bв (данном|этом) (разделе|уроке|главе|материале) мы (рассмотрим|узнаем|разберём|разберем|поговорим)"
+severity = "info"
+reason = "анонс вместо содержания; цели урока уже перечислены в «Что вы узнаете»"
+suggest = "Начните с самого материала."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bэто не (просто|только) [^.,;]{1,60}, (а|это)\\b"
+severity = "info"
+reason = "противопоставление с выдуманным оппонентом"
+suggest = "Скажите прямо, что это такое."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bна сегодняшний (день|момент)"
+severity = "warning"
+reason = "устаревает и ничего не уточняет"
+suggest = "Укажите версию Rust или дату."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\bне стоит забывать,? что"
+severity = "warning"
+reason = "пустая связка"
+suggest = "Удалите вводную часть."
+
+[[phrase]]
+lang = "ru"
+pattern = "\\b(без|не) (лишних|излишних) слов"
+severity = "warning"
+reason = "фраза сама лишняя"
+suggest = "Удалите."
+
+# ---------------------------------------------------------------- english
+[[phrase]]
+lang = "en"
+pattern = "\\b(delve|delves|delving) into\\b"
+severity = "error"
+reason = "stock phrase"
+suggest = "Use 'look at', 'explain', or start with the content."
+
+[[phrase]]
+lang = "en"
+pattern = "\\blet'?s (dive|delve|take a (deep )?dive)\\b"
+severity = "warning"
+reason = "filler transition"
+suggest = "Start with the content."
+
+[[phrase]]
+lang = "en"
+pattern = "\\bin today'?s (fast-paced |digital |modern )?(world|landscape)"
+severity = "error"
+reason = "empty opener"
+suggest = "Start with a fact about Rust or the reader's task."
+
+[[phrase]]
+lang = "en"
+pattern = "\\bit(?:'s| is) (worth|important to) (noting|note|mention|mentioning)( that)?"
+severity = "warning"
+reason = "delays the point"
+suggest = "Delete and state the fact."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(in conclusion|to sum up|to summari[sz]e)\\b"
+severity = "warning"
+reason = "summary that repeats the lesson"
+suggest = "End on the last substantive point."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(i|we) hope (this|that) (helps|was helpful)"
+severity = "error"
+reason = "assistant boilerplate"
+suggest = "Delete."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(feel free to|don'?t hesitate to)\\b"
+severity = "warning"
+reason = "assistant boilerplate"
+suggest = "Give the instruction directly."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(tapestry|testament to|navigate the complexities|embark on|realm of|unlock the (power|potential)|harness the power)\\b"
+severity = "error"
+reason = "marketing cliché"
+suggest = "Say what the thing does."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(seamless(ly)?|game[- ]changer|cutting[- ]edge|revolutionary|groundbreaking)\\b"
+severity = "warning"
+reason = "marketing vocabulary"
+suggest = "Replace with a verifiable statement."
+
+[[phrase]]
+lang = "en"
+pattern = "\\bplays? an? (crucial|vital|key|pivotal|important) role"
+severity = "warning"
+reason = "vague praise instead of an explanation"
+suggest = "Say what the mechanism does."
+
+[[phrase]]
+lang = "en"
+pattern = "\\bpowerful (tool|feature|mechanism|abstraction)s?\\b"
+severity = "warning"
+reason = "evaluation without content"
+suggest = "Show what it does."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(obviously|clearly|of course|needless to say|it goes without saying)\\b"
+severity = "warning"
+reason = "what is obvious to the author is not obvious to a learner"
+suggest = "Delete the word or explain why."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(it'?s|this is) (very |really )?(easy|simple|trivial)\\b"
+severity = "warning"
+reason = "judging difficulty discourages readers who struggle"
+suggest = "Delete the judgement; show the steps."
+
+[[phrase]]
+lang = "en"
+pattern = "\\bas (we )?(mentioned|discussed|noted|said) (earlier|above|before|previously)"
+severity = "info"
+reason = "sign of repetition"
+suggest = "Link to the section or delete the repetition."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(isn'?t|is not) (just|merely|only) [^.,;]{1,60}, (it'?s|it is)\\b"
+severity = "info"
+reason = "not-X-but-Y framing against a straw man"
+suggest = "State what it is."
+
+[[phrase]]
+lang = "en"
+pattern = "\\bblazingly fast\\b"
+severity = "warning"
+reason = "slogan, not a measurement"
+suggest = "Give a benchmark or describe the cost model."
+
+[[phrase]]
+lang = "en"
+pattern = "\\b(basically|essentially)\\b,?"
+severity = "info"
+reason = "filler adverb"
+suggest = "Delete."
+
+# --------------------------------------------------------------- densities
+[density.intensifiers]
+label = "усилители"
+max_per_1k = 8.0
+suggest = "Удалите усилители или замените конкретным фактом."
+ru = ["\\bочень\\b", "\\bкрайне\\b", "\\bчрезвычайно\\b", "\\bдействительно\\b", "\\bпо-настоящему\\b",
+      "\\bневероятно\\b", "\\bабсолютно\\b", "\\bсовершенно\\b", "\\bмаксимально\\b", "\\bпредельно\\b"]
+en = ["\\bvery\\b", "\\breally\\b", "\\btruly\\b", "\\bextremely\\b", "\\bincredibly\\b", "\\bhighly\\b",
+      "\\bdeeply\\b", "\\babsolutely\\b", "\\bremarkably\\b", "\\bgenuinely\\b"]
+
+[density.hedges]
+label = "оговорки"
+max_per_1k = 10.0
+suggest = "Оставьте оговорку только там, где неопределённость реальна."
+ru = ["\\bвозможно\\b", "\\bвероятно\\b", "\\bкак правило\\b", "\\bв некоторой степени\\b", "\\bможет быть\\b",
+      "\\bв каком-то смысле\\b", "\\bотчасти\\b", "\\bпо всей видимости\\b"]
+en = ["\\bperhaps\\b", "\\bmight\\b", "\\barguably\\b", "\\bsomewhat\\b", "\\bto some extent\\b",
+      "\\bgenerally\\b", "\\bpossibly\\b", "\\bpotentially\\b"]
+
+[density.bureaucratese]
+label = "канцелярит"
+max_per_1k = 5.0
+# «данные», «данных», «данным(и)» не считаются: в тексте о программировании это почти всегда «data».
+suggest = "«является» → «—»/«это»; «данный» → «этот»; «осуществлять» → конкретный глагол."
+ru = ["\\bявля(ется|ются|ться|лся|лась|лось|лись)\\b", "\\bданн(ый|ая|ое|ого|ой|ому|ом|ую)\\b",
+      "\\bосуществл\\w+", "\\bпроизвод(ит|ится|ятся|ить)\\b", "\\bв рамках\\b", "\\bпосредством\\b",
+      "\\bс целью\\b", "\\bв целях\\b", "\\bимеет место\\b"]
+en = []
+
+[[phrase]]
+lang = "en"
+pattern = '\b(behaviours?|colours?|favourite|optimis\w+|serialis\w+|organis\w+|initialis\w+|recognis\w+|visualis\w+|vectoris\w+|normalis\w+|summaris\w+)\b'
+severity = "warning"
+reason = "British spelling; the documentation follows US English like the official Rust docs"
+suggest = "behavior, color, optimize, serialize, organize, initialize, vectorize..."

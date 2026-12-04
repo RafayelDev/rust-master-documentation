@@ -1,0 +1,495 @@
+# Словарь терминов: единственный источник для правил TRM001–TRM004,
+# таблицы 00-FOUNDATION/terminology/term-table.md и глоссария в 19-APPENDICES.
+#
+# Поля [[term]]:
+#   ru, en            каноничные формы
+#   ru_match, en_match  регулярные выражения для поиска любых словоформ
+#   forbidden_ru/en   варианты, которые нельзя использовать (TRM001)
+#   introduce         при первом упоминании в русском уроке нужен английский
+#                     эквивалент в скобках или ссылка (TRM002)
+#   parity = false    не сравнивать употребление в RU и EN (TRM003); ставится
+#                     для многозначных слов («ссылка» — и reference, и hyperlink)
+#   lesson            id урока, где термин объясняется (ссылка из глоссария)
+#   definition_ru/en  определение для глоссария: одно-два предложения
+#
+# Как добавить термин: сначала проверьте `python tools/editorial/cli.py term <слово>`,
+# затем добавьте запись, затем `cli.py check` — новые запреты сразу покажут,
+# где старый вариант уже использован.
+
+[[term]]
+ru = "владение"
+en = "ownership"
+ru_match = "владени[еяюи]\\w*"
+en_match = "\\bownership\\b"
+forbidden_ru = ["овнершип\\w*"]
+introduce = true
+lesson = "ownership-rules"
+definition_ru = "Набор правил, по которым у каждого значения есть ровно одна переменная-владелец; когда владелец выходит из области видимости, значение освобождается."
+definition_en = "The set of rules under which every value has exactly one owning variable; when the owner goes out of scope, the value is dropped."
+
+[[term]]
+ru = "владелец"
+en = "owner"
+ru_match = "владел[еь]ц\\w*"
+en_match = "\\bowners?\\b"
+introduce = true
+lesson = "ownership-rules"
+definition_ru = "Переменная, которая отвечает за значение и освобождает его при выходе из области видимости."
+definition_en = "The variable responsible for a value; it drops the value when it goes out of scope."
+
+[[term]]
+ru = "заимствование"
+en = "borrowing"
+ru_match = "заимствова\\w*|заимству\\w*"
+en_match = "\\bborrow\\w*"
+forbidden_ru = ["одалживани\\w*", "борроу\\w*", "боррови\\w*"]
+introduce = true
+lesson = "references-and-borrowing"
+definition_ru = "Доступ к значению через ссылку без передачи владения."
+definition_en = "Accessing a value through a reference without taking ownership of it."
+
+[[term]]
+ru = "анализатор заимствований"
+en = "borrow checker"
+ru_match = "анализатор\\w* заимствований"
+en_match = "\\bborrow checker\\b"
+forbidden_ru = ["боро?в[- ]?чекер\\w*", "борроу[- ]?чекер\\w*", "чекер\\w* заимствований"]
+introduce = true
+lesson = "references-and-borrowing"
+definition_ru = "Часть компилятора, которая проверяет, что ссылки не переживают данные и что изменяемая ссылка не сосуществует с другими ссылками на те же данные."
+definition_en = "The part of the compiler that checks that references do not outlive their data and that a mutable reference never coexists with other references to the same data."
+
+[[term]]
+ru = "ссылка"
+en = "reference"
+ru_match = "\\bссыл(ка|ки|ке|ку|кой|ок|кам|ками|ках)\\b"
+en_match = "\\breferences?\\b"
+parity = false
+note = "Многозначно: в тексте о навигации «ссылка» — это hyperlink. Где возможна путаница, пишите «ссылка &T»."
+lesson = "references-and-borrowing"
+definition_ru = "Значение вида &T или &mut T, которое указывает на данные, не владея ими. Компилятор гарантирует, что ссылка всегда указывает на живые данные."
+definition_en = "A value of type &T or &mut T that points to data without owning it. The compiler guarantees that a reference always points to valid data."
+
+[[term]]
+ru = "изменяемая ссылка"
+en = "mutable reference"
+ru_match = "изменяем\\w+ ссыл\\w*"
+en_match = "\\bmutable references?\\b"
+lesson = "references-and-borrowing"
+definition_ru = "Ссылка &mut T: даёт право менять данные; пока она жива, других ссылок на эти данные быть не может."
+definition_en = "A &mut T reference: allows changing the data; while it is alive, no other reference to that data may exist."
+
+[[term]]
+ru = "время жизни"
+en = "lifetime"
+ru_match = "врем(я|ени|енем|ена|ён|ен|енам|енами|енах) жизни"
+en_match = "\\blifetimes?\\b"
+forbidden_ru = ["лайфтайм\\w*"]
+forbidden_en = ["\\blife-times?\\b", "\\blife times?\\b"]
+introduce = true
+lesson = "lifetimes-basics"
+definition_ru = "Область кода, в которой ссылка обязана оставаться действительной. В сигнатурах записывается как 'a."
+definition_en = "The region of code in which a reference must stay valid. Written as 'a in signatures."
+
+[[term]]
+ru = "перемещение"
+en = "move"
+ru_match = "перемещ(ение|ения|ению|ением|ении|ается|аются|ён|ена|ено|ены)\\b"
+en_match = "\\bmov(e|es|ed|ing)\\b"
+parity = false
+introduce = true
+lesson = "move-copy-clone"
+definition_ru = "Передача владения значением другой переменной или функции; после перемещения исходная переменная недоступна."
+definition_en = "Transfer of ownership of a value to another variable or function; after a move the original variable can no longer be used."
+
+[[term]]
+ru = "срез"
+en = "slice"
+ru_match = "\\bсрез(ы|а|ов|у|ом|е|ам|ами|ах)?\\b"
+en_match = "\\bslices?\\b"
+forbidden_ru = ["слайс\\w*"]
+introduce = true
+lesson = "slices"
+definition_ru = "Ссылка на непрерывную часть последовательности: &[T] или &str. Хранит указатель и длину."
+definition_en = "A reference to a contiguous part of a sequence: &[T] or &str. Stores a pointer and a length."
+
+[[term]]
+ru = "крейт"
+en = "crate"
+ru_match = "\\bкрейт\\w*"
+en_match = "\\bcrates?\\b"
+forbidden_ru = ["крэйт\\w*", "\\bящик(и|а|ов|ом)?\\b"]
+note = "В старых переводах встречается «ящик» — не используем."
+introduce = true
+lesson = "packages-and-crates"
+definition_ru = "Единица компиляции в Rust: исполняемый файл или библиотека."
+definition_en = "The unit of compilation in Rust: a binary or a library."
+
+[[term]]
+ru = "трейт"
+en = "trait"
+ru_match = "\\bтрейт(ы|а|ов|у|ом|е|ам|ами|ах)?\\b"
+en_match = "\\btraits?\\b"
+forbidden_ru = ["типаж\\w*", "трэйт\\w*"]
+note = "В русском переводе книги The Rust Programming Language встречается «типаж». Мы пишем «трейт», как говорит большинство русскоязычных разработчиков."
+introduce = true
+lesson = "traits"
+definition_ru = "Набор методов, который тип может реализовать. Трейты описывают общее поведение и ограничивают обобщённые параметры."
+definition_en = "A set of methods a type can implement. Traits describe shared behavior and constrain generic parameters."
+
+[[term]]
+ru = "трейт-объект"
+en = "trait object"
+ru_match = "трейт-объект\\w*"
+en_match = "\\btrait objects?\\b"
+forbidden_ru = ["объект\\w* типаж\\w*"]
+introduce = true
+lesson = "trait-objects"
+definition_ru = "Значение типа dyn Trait за указателем (&dyn Trait, Box<dyn Trait>): конкретный тип стирается, методы вызываются через таблицу виртуальных функций."
+definition_en = "A value of type dyn Trait behind a pointer (&dyn Trait, Box<dyn Trait>): the concrete type is erased and methods are called through a vtable."
+
+[[term]]
+ru = "обобщённый тип"
+en = "generic"
+ru_match = "обобщ[её]нн\\w*|обобщени\\w*"
+en_match = "\\bgenerics?\\b"
+forbidden_ru = ["дженерик\\w*"]
+introduce = true
+lesson = "generics"
+definition_ru = "Тип или функция с параметром-типом (Vec<T>, fn max<T>): код пишется один раз и работает для многих типов."
+definition_en = "A type or function with a type parameter (Vec<T>, fn max<T>): written once, used with many types."
+
+[[term]]
+ru = "замыкание"
+en = "closure"
+ru_match = "замыкани\\w*"
+en_match = "\\bclosures?\\b"
+forbidden_ru = ["клоу?жер\\w*", "клозур\\w*", "кложур\\w*"]
+introduce = true
+lesson = "closures"
+definition_ru = "Анонимная функция, которая может захватывать переменные из окружения: |x| x + offset."
+definition_en = "An anonymous function that can capture variables from its environment: |x| x + offset."
+
+[[term]]
+ru = "итератор"
+en = "iterator"
+ru_match = "итератор\\w*"
+en_match = "\\biterators?\\b"
+lesson = "iterators"
+definition_ru = "Значение, реализующее трейт Iterator: выдаёт элементы по одному через метод next."
+definition_en = "A value implementing the Iterator trait: yields items one by one through next."
+
+[[term]]
+ru = "сопоставление с образцом"
+en = "pattern matching"
+ru_match = "сопоставлени\\w* с образц\\w*"
+en_match = "\\bpattern matching\\b"
+forbidden_ru = ["паттерн[- ]?матчинг\\w*", "\\bматчинг\\w*", "сопоставлени\\w* с шаблон\\w*"]
+introduce = true
+lesson = "pattern-matching"
+definition_ru = "Проверка значения на соответствие образцам в match, if let, let else с разбором значения на части."
+definition_en = "Checking a value against patterns in match, if let and let else while destructuring it."
+
+[[term]]
+ru = "образец"
+en = "pattern"
+ru_match = "\\bобраз(ец|ца|цу|цом|це|цы|цов|цам|цами|цах)\\b"
+en_match = "\\bpatterns?\\b"
+forbidden_ru = ["\\bпаттерн(ы|а|ов|у|ом|е|ам|ами|ах)?\\b"]
+note = "Design pattern — «шаблон проектирования»."
+parity = false
+lesson = "pattern-matching"
+definition_ru = "Описание формы значения в match, let и параметрах функций: литерал, диапазон, структура, кортеж, _ и другие."
+definition_en = "A description of a value's shape in match, let and function parameters: literals, ranges, structs, tuples, _ and more."
+
+[[term]]
+ru = "перечисление"
+en = "enum"
+ru_match = "перечислени\\w*"
+en_match = "\\benums?\\b|\\benumerations?\\b"
+parity = false
+introduce = true
+lesson = "enums"
+definition_ru = "Тип, значение которого — один из нескольких вариантов; варианты могут хранить данные."
+definition_en = "A type whose value is one of several variants; variants can carry data."
+
+[[term]]
+ru = "изменяемость"
+en = "mutability"
+ru_match = "\\b(не)?изменяем(ость|ости|остью|ый|ая|ое|ые|ого|ой|ом|ых|ую|ым|ыми)\\b"
+en_match = "\\b(im)?mutab\\w*"
+forbidden_ru = ["\\b(и|им)?мутабельн\\w*", "\\bмутируем\\w*"]
+introduce = true
+lesson = "variables-and-mutability"
+definition_ru = "Возможность менять значение. Переменные неизменяемы по умолчанию, изменяемость объявляется словом mut."
+definition_en = "The ability to change a value. Variables are immutable by default; mutability is declared with mut."
+
+[[term]]
+ru = "затенение"
+en = "shadowing"
+ru_match = "затенени\\w*|затеня\\w*"
+en_match = "\\bshadow\\w*"
+forbidden_ru = ["шадо[уи]инг\\w*"]
+introduce = true
+lesson = "variables-and-mutability"
+definition_ru = "Объявление новой переменной с тем же именем через let; старая становится недоступной по этому имени."
+definition_en = "Declaring a new variable with the same name using let; the old one is no longer reachable by that name."
+
+[[term]]
+ru = "стек"
+en = "stack"
+ru_match = "\\bстек(а|у|ом|е|и|ов)?\\b"
+en_match = "\\bstacks?\\b"
+forbidden_ru = ["\\bстэк\\w*"]
+introduce = true
+lesson = "stack-and-heap"
+definition_ru = "Область памяти для локальных переменных фиксированного размера; выделение и освобождение — сдвиг указателя стека."
+definition_en = "The memory region for fixed-size local variables; allocating and freeing is a move of the stack pointer."
+
+[[term]]
+ru = "куча"
+en = "heap"
+ru_match = "\\bкуч(а|и|е|у|ей)\\b"
+en_match = "\\bheap\\b"
+forbidden_ru = ["\\bхип(а|е|у|ом)?\\b"]
+introduce = true
+lesson = "stack-and-heap"
+definition_ru = "Область памяти для данных, размер или время жизни которых неизвестны при компиляции; выделение идёт через аллокатор."
+definition_en = "The memory region for data whose size or lifetime is unknown at compile time; allocation goes through an allocator."
+
+[[term]]
+ru = "выделение памяти"
+en = "allocation"
+ru_match = "выделени\\w* памяти|выделя\\w* памят\\w*"
+en_match = "\\ballocat\\w*"
+forbidden_ru = ["аллоцир\\w*", "\\bаллокаци\\w*"]
+note = "Слово «аллокатор» (allocator) допустимо."
+lesson = "stack-and-heap"
+definition_ru = "Запрос участка памяти у аллокатора, обычно в куче."
+definition_en = "Requesting a block of memory from an allocator, usually on the heap."
+
+[[term]]
+ru = "паника"
+en = "panic"
+ru_match = "\\bпаник\\w*"
+en_match = "\\bpanic\\w*"
+introduce = true
+lesson = "panic"
+definition_ru = "Аварийное завершение потока при неисправимой ошибке: по умолчанию стек раскручивается, вызываются деструкторы."
+definition_en = "Aborting the current thread on an unrecoverable error: by default the stack unwinds and destructors run."
+
+[[term]]
+ru = "небезопасный код"
+en = "unsafe code"
+ru_match = "небезопасн\\w*"
+en_match = "\\bunsafe\\b"
+forbidden_ru = ["анс[еэ]йф\\w*"]
+introduce = true
+lesson = "unsafe-superpowers"
+definition_ru = "Код внутри unsafe, где программист сам гарантирует то, что компилятор проверить не может: разыменование сырых указателей, вызов unsafe-функций и т. п."
+definition_en = "Code inside unsafe where the programmer guarantees what the compiler cannot check: dereferencing raw pointers, calling unsafe functions and so on."
+
+[[term]]
+ru = "умный указатель"
+en = "smart pointer"
+ru_match = "умн\\w+ указател\\w*"
+en_match = "\\bsmart pointers?\\b"
+introduce = true
+lesson = "smart-pointers-box"
+definition_ru = "Тип, который ведёт себя как указатель и дополнительно управляет ресурсом: Box, Rc, Arc и другие."
+definition_en = "A type that acts like a pointer and also manages a resource: Box, Rc, Arc and others."
+
+[[term]]
+ru = "сырой указатель"
+en = "raw pointer"
+ru_match = "сыр\\w+ указател\\w*"
+en_match = "\\braw pointers?\\b"
+forbidden_ru = ["необработанн\\w+ указател\\w*"]
+introduce = true
+lesson = "raw-pointers"
+definition_ru = "Указатель *const T или *mut T без гарантий компилятора; разыменовать его можно только в unsafe."
+definition_en = "A *const T or *mut T pointer without compiler guarantees; it can only be dereferenced inside unsafe."
+
+[[term]]
+ru = "внутренняя изменяемость"
+en = "interior mutability"
+ru_match = "внутренн\\w+ изменяемост\\w*"
+en_match = "\\binterior mutability\\b"
+forbidden_ru = ["внутренн\\w+ мутабельност\\w*"]
+introduce = true
+lesson = "interior-mutability"
+definition_ru = "Изменение данных через общую ссылку &T с проверкой правил во время выполнения или атомарными операциями: Cell, RefCell, Mutex."
+definition_en = "Changing data through a shared &T reference with checks at run time or atomic operations: Cell, RefCell, Mutex."
+
+[[term]]
+ru = "поток"
+en = "thread"
+ru_match = "\\bпоток(а|у|ом|е|и|ов|ам|ами|ах)?\\b"
+en_match = "\\bthreads?\\b"
+forbidden_ru = ["\\bтред\\w*"]
+parity = false
+note = "Stream при первом упоминании: «поток данных (stream)»."
+lesson = "threads"
+definition_ru = "Независимая последовательность выполнения внутри процесса; потоки ОС создаются через std::thread::spawn."
+definition_en = "An independent sequence of execution inside a process; OS threads are created with std::thread::spawn."
+
+[[term]]
+ru = "мономорфизация"
+en = "monomorphization"
+ru_match = "мономорфизац\\w*"
+en_match = "\\bmonomorphi[sz]ation\\b"
+introduce = true
+lesson = "monomorphization-and-dispatch"
+definition_ru = "Создание компилятором отдельной копии обобщённой функции для каждого набора конкретных типов."
+definition_en = "The compiler generating a separate copy of a generic function for each set of concrete types."
+
+[[term]]
+ru = "редакция"
+en = "edition"
+ru_match = "\\bредакци(я|и|ю|ей|ях|ям)\\b"
+en_match = "\\beditions?\\b"
+forbidden_ru = ["эдишн\\w*"]
+introduce = true
+lesson = "how-rust-is-developed"
+definition_ru = "Набор совместимых изменений синтаксиса и поведения (2015, 2018, 2021, 2024). Крейты разных редакций работают вместе."
+definition_en = "A set of opt-in changes to syntax and behavior (2015, 2018, 2021, 2024). Crates of different editions interoperate."
+
+[[term]]
+ru = "набор инструментов"
+en = "toolchain"
+ru_match = "набор\\w* инструментов"
+en_match = "\\btoolchains?\\b"
+forbidden_ru = ["тулчейн\\w*"]
+introduce = true
+lesson = "toolchains-and-components"
+definition_ru = "Версия компилятора вместе с Cargo, стандартной библиотекой и компонентами (stable, beta, nightly или конкретный номер)."
+definition_en = "A compiler version together with Cargo, the standard library and components (stable, beta, nightly or a specific number)."
+
+[[term]]
+ru = "инструкция"
+en = "statement"
+ru_match = "\\bинструкци(я|и|ю|ей|й|ям|ями|ях)\\b"
+en_match = "\\bstatements?\\b"
+note = "Не путать с «оператором» (operator: +, *, ==)."
+introduce = true
+lesson = "expressions-and-statements"
+definition_ru = "Действие, которое не возвращает значения: объявление let или выражение с точкой с запятой."
+definition_en = "An action that does not produce a value: a let declaration or an expression followed by a semicolon."
+
+[[term]]
+ru = "выражение"
+en = "expression"
+ru_match = "\\bвыражени(е|я|ю|ем|и|й|ям|ями|ях)\\b"
+en_match = "\\bexpressions?\\b"
+introduce = true
+lesson = "expressions-and-statements"
+definition_ru = "Конструкция, которая вычисляется в значение. В Rust выражениями являются блоки, if, match и loop."
+definition_en = "A construct that evaluates to a value. In Rust, blocks, if, match and loop are expressions."
+
+[[term]]
+ru = "неопределённое поведение"
+en = "undefined behavior"
+ru_match = "неопредел[её]нн\\w+ поведени\\w*"
+en_match = "\\bundefined behaviou?r\\b"
+introduce = true
+lesson = "undefined-behavior-and-miri"
+definition_ru = "Нарушение правил языка, после которого компилятор не даёт никаких гарантий о работе программы. В безопасном Rust оно невозможно."
+definition_en = "A violation of the language rules after which the compiler gives no guarantees about the program. It cannot happen in safe Rust."
+
+[[term]]
+ru = "кортеж"
+en = "tuple"
+ru_match = "\\bкортеж\\w*"
+en_match = "\\btuples?\\b"
+forbidden_ru = ["\\bтюпл\\w*"]
+introduce = true
+lesson = "compound-types"
+definition_ru = "Значение из фиксированного числа элементов разных типов: (i32, f64, char)."
+definition_en = "A value made of a fixed number of elements of possibly different types: (i32, f64, char)."
+
+[[term]]
+ru = "сборщик мусора"
+en = "garbage collector"
+ru_match = "сборщик\\w* мусора|сборк\\w* мусора"
+en_match = "\\bgarbage collect\\w*"
+forbidden_ru = ["гарбаж\\w*"]
+lesson = "stack-and-heap"
+definition_ru = "Механизм среды выполнения, который периодически находит и освобождает недостижимую память. В Rust его нет."
+definition_en = "A runtime mechanism that periodically finds and frees unreachable memory. Rust does not have one."
+
+[[term]]
+ru = "абстракция с нулевой стоимостью"
+en = "zero-cost abstraction"
+ru_match = "абстракци\\w* с нулевой стоимостью"
+en_match = "\\bzero-cost abstractions?\\b"
+forbidden_ru = ["бесплатн\\w+ абстракци\\w*"]
+introduce = true
+lesson = "zero-cost-abstractions"
+definition_ru = "Абстракция, за которую не нужно платить во время выполнения больше, чем за эквивалентный код, написанный вручную."
+definition_en = "An abstraction that costs no more at run time than equivalent hand-written code."
+
+[[term]]
+ru = "область видимости"
+en = "scope"
+ru_match = "област(ь|и|ью|ей|ям) видимости"
+en_match = "\\bscopes?\\b"
+forbidden_ru = ["\\bскоуп\\w*"]
+introduce = true
+lesson = "ownership-rules"
+definition_ru = "Участок кода, внутри которого имя доступно. В Rust обычно совпадает с блоком в фигурных скобках."
+definition_en = "The part of code in which a name is valid. In Rust this is usually a block in curly braces."
+
+# ----------------------------------------------------------- proper names
+# Пишутся одинаково во всём тексте вне блоков кода. Регулярные выражения
+# чувствительны к регистру. Команды и пути оформляются как `код` — тогда
+# правило их не видит.
+
+[[name]]
+canonical = "Rust"
+wrong = ["(?<![\\w./\\-])rust(?![\\w./\\-])", "\\bRUST\\b(?!-)"]
+note = "Язык — Rust; команда или путь — `rustc`, `rust-lang`."
+
+[[name]]
+canonical = "Cargo"
+wrong = ["(?<![\\w./\\-])cargo(?![\\w./\\-])"]
+note = "Инструмент — Cargo, команда — `cargo build`."
+
+[[name]]
+canonical = "WebAssembly / Wasm"
+wrong = ["\\bWebassembly\\b", "\\bWeb Assembly\\b", "\\bWASM\\b", "(?<![\\w./\\-])wasm(?![\\w./\\-])"]
+note = "Сокращение — Wasm (не WASM). Цель компиляции — `wasm32-unknown-unknown`."
+
+[[name]]
+canonical = "GitHub"
+wrong = ["\\bGithub\\b", "(?<![\\w./\\-])github(?![\\w./\\-])"]
+
+[[name]]
+canonical = "JavaScript"
+wrong = ["\\bJavascript\\b", "(?<![\\w./\\-])javascript(?![\\w./\\-])"]
+
+[[name]]
+canonical = "Clippy"
+wrong = ["(?<![\\w./\\-])clippy(?![\\w./\\-])"]
+note = "Инструмент — Clippy, команда — `cargo clippy`."
+
+[[name]]
+canonical = "Tokio"
+wrong = ["(?<![\\w./\\-])tokio(?![\\w./\\-])"]
+note = "Крейт в Cargo.toml — `tokio`."
+
+[[name]]
+canonical = "Python"
+wrong = ["(?<![\\w./\\-])python(?![\\w./\\-])"]
+note = "Команда — `python`."
+
+[[name]]
+canonical = "macOS"
+wrong = ["\\bMacOS\\b", "\\bMacOs\\b", "\\bMac OS\\b", "(?<![\\w./\\-])macos(?![\\w./\\-])"]
+
+[[name]]
+canonical = "Linux"
+wrong = ["(?<![\\w./\\-])linux(?![\\w./\\-])"]
+
+[[name]]
+canonical = "LLVM"
+wrong = ["\\bLlvm\\b", "(?<![\\w./\\-])llvm(?![\\w./\\-])"]

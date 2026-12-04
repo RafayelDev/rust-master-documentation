@@ -1,0 +1,122 @@
+# Конфигурация редакторской системы Rust Master Documentation.
+# Читается скриптом tools/editorial/cli.py. Все пороги здесь — эвристики,
+# а не законы: их можно менять, но изменение нужно объяснить в CHANGELOG.md.
+
+[project]
+name = "Rust Master Documentation"
+source_lang = "ru"          # исходный язык: файл name.md
+target_lang = "en"          # перевод: файл name.en.md
+default_edition = "2024"    # редакция Rust для примеров кода по умолчанию
+
+[paths]
+# Пути относительно корня (папки с этим файлом), шаблоны fnmatch.
+exclude = [
+  "templates/*",
+  "tools/*",
+  "editorial/snapshots/*",
+  ".editorial-cache/*",
+  "*/target/*",
+  "CLAUDE.md",
+]
+# Файлы, которые пишет `cli.py report`. Их не правят руками,
+# поэтому проверяются только ссылки.
+generated = [
+  "quality/*.md",
+  "editorial/RULES.md",
+  "19-APPENDICES/glossary/*.md",
+  "00-FOUNDATION/terminology/term-table.md",
+]
+# Служебные файлы без front matter (их рендерит GitHub как есть).
+meta = [
+  "README.md", "README.en.md",
+  "CONTRIBUTING.md", "CONTRIBUTING.en.md",
+  "CHANGELOG.md",
+  "sources/official-sources.md",
+  "editorial/*.md",
+]
+# Файлы, для которых не требуется пара RU/EN.
+parity_exempt = [
+  "CHANGELOG.md",
+  "sources/official-sources.md",
+]
+# Где искать пакеты Cargo для `check --cargo`.
+cargo_roots = ["18-PRACTICE"]
+
+# Обязательные разделы второго уровня (## ...) по типу документа.
+# Порядок важен: разделы должны идти именно в нём, между ними можно
+# вставлять любые свои разделы.
+[sections.lesson]
+ru = ["Что вы узнаете", "Типичные ошибки", "Упражнения", "Источники"]
+en = ["What you will learn", "Common mistakes", "Exercises", "Sources"]
+
+[sections.chapter]
+ru = ["Кому и зачем", "Уроки"]
+en = ["Who this is for", "Lessons"]
+
+[sections.section]
+ru = ["Кому и зачем", "Уроки"]
+en = ["Who this is for", "Lessons"]
+
+[sections.project]
+ru = ["Что вы построите", "Требования", "Этапы", "Как проверить результат", "Источники"]
+en = ["What you will build", "Requirements", "Milestones", "How to check the result", "Sources"]
+
+[sections.exercise]
+ru = ["Задачи", "Источники"]
+en = ["Tasks", "Sources"]
+
+[sections.solution]
+ru = ["Решения"]
+en = ["Solutions"]
+
+[sections.reference]
+ru = ["Источники"]
+en = ["Sources"]
+
+[sections.guide]
+ru = []
+en = []
+
+[metadata]
+types = ["lesson", "chapter", "section", "project", "exercise", "solution", "reference", "guide"]
+levels = ["beginner", "intermediate", "advanced"]
+statuses = ["draft", "review", "done"]
+# Обязательные поля front matter по типу документа.
+required.all = ["id", "type", "title", "status"]
+required.lesson = ["level", "prerequisites", "edition"]
+required.project = ["level", "prerequisites", "edition"]
+required.exercise = ["level", "edition"]
+required.solution = ["edition"]
+# Названия разделов, в которых вопросы читателю уместны (для STY017).
+question_sections = ["Упражнения", "Exercises", "Задачи", "Tasks", "Вопросы для самопроверки", "Self-check questions"]
+
+[style]
+max_sentence_words = { ru = 35, en = 40 }
+max_paragraph_words = 150
+uniformity_min_sentences = 20
+uniformity_min_cv = 0.35
+max_bold_per_1k = 8.0
+max_em_dash_per_1k_en = 6.0
+max_questions_per_1k = 4.0
+repeated_ngram_size = 5
+repeated_ngram_min_count = 3
+duplicate_sentence_min_words = 6
+list_heavy_ratio = 0.6
+min_words_for_rates = 200
+
+[parity]
+# Допустимое отношение числа слов EN/RU. Русский текст обычно
+# короче по словам (нет артиклей), поэтому диапазон смещён вверх.
+en_ru_word_ratio = [0.8, 1.8]
+min_words = 200
+
+[code]
+max_line = 100
+run_timeout_seconds = 10
+# Языки блоков, которые обязаны совпадать в RU и EN версиях
+# (после удаления комментариев).
+parity_langs = ["rust", "toml", "sh", "bash", "console", "powershell", "output"]
+
+# Переопределение серьёзности правил: "error", "warning", "info" или "off".
+# Пример: STY007 = "off"
+[severity]

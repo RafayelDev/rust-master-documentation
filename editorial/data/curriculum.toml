@@ -1,0 +1,714 @@
+# Учебный план: главы, разделы, уроки и маршруты.
+#
+# Это единственный источник для оглавлений (блоки editorial:begin/end),
+# матрицы покрытия, прогресса и команды `cli.py new <id>`.
+#
+# Урок: [id, "Название RU", "Title EN", уровень] или [..., тип], если тип
+# отличается от `type` главы/раздела. id уникален во всей документации,
+# состоит из латиницы в нижнем регистре, цифр и дефисов. Номер файла
+# (01-, 02-...) — позиция урока в списке. Вставили урок в середину —
+# переименуйте файлы ниже по списку и запустите `cli.py check`: он покажет
+# все расхождения.
+
+# ===================================================================== 00
+[[chapter]]
+key = "00"
+dir = "00-FOUNDATION"
+title_ru = "Основа"
+title_en = "Foundation"
+summary_ru = "Как устроена документация, какие маршруты обучения есть и как мы переводим термины."
+summary_en = "How the documentation is organized, which learning routes exist and how terms are translated."
+
+[[chapter.section]]
+dir = "introduction"
+readme_type = "guide"
+title_ru = "О документации"
+title_en = "About this documentation"
+
+[[chapter.section]]
+dir = "roadmap"
+readme_type = "guide"
+title_ru = "Маршруты обучения"
+title_en = "Learning routes"
+
+[[chapter.section]]
+dir = "terminology"
+readme_type = "guide"
+title_ru = "Терминология"
+title_en = "Terminology"
+
+# ===================================================================== 01
+[[chapter]]
+key = "01"
+dir = "01-INTRODUCTION"
+title_ru = "Введение"
+title_en = "Introduction"
+summary_ru = "Что такое Rust, в каких задачах он выигрывает и чем за это приходится платить. Глава для тех, кто решает, стоит ли учить язык."
+summary_en = "What Rust is, where it wins and what it costs. For readers deciding whether to learn the language."
+lessons = [
+  ["what-is-rust", "Что такое Rust и какие задачи он решает", "What Rust is and which problems it solves", "beginner"],
+  ["rust-compared", "Rust рядом с C, C++, Go, Python и Java", "Rust next to C, C++, Go, Python and Java", "beginner"],
+  ["how-rust-is-developed", "Как развивается Rust: релизы, редакции, RFC", "How Rust evolves: releases, editions, RFCs", "beginner"],
+  ["learning-strategy", "Как учить Rust и читать ошибки компилятора", "How to learn Rust and read compiler errors", "beginner"],
+]
+
+# ===================================================================== 02
+[[chapter]]
+key = "02"
+dir = "02-DEVELOPMENT-ENVIRONMENT"
+title_ru = "Среда разработки"
+title_en = "Development environment"
+summary_ru = "Установка Rust, первый проект на Cargo, редактор, форматирование, линтер и отладка."
+summary_en = "Installing Rust, a first Cargo project, editors, formatting, linting and debugging."
+lessons = [
+  ["installing-rust", "Установка Rust через rustup", "Installing Rust with rustup", "beginner"],
+  ["first-project", "Первый проект на Cargo", "Your first Cargo project", "beginner"],
+  ["editors-and-rust-analyzer", "Редактор и rust-analyzer", "Editors and rust-analyzer", "beginner"],
+  ["toolchains-and-components", "Наборы инструментов и компоненты: stable, beta, nightly", "Toolchains and components: stable, beta, nightly", "beginner"],
+  ["rustfmt-and-clippy", "rustfmt и Clippy", "rustfmt and Clippy", "beginner"],
+  ["debugging", "Отладка: отладчик, dbg! и журналирование", "Debugging: debuggers, dbg! and logging", "intermediate"],
+  ["reading-documentation", "Документация: rustup doc, docs.rs, cargo doc", "Documentation: rustup doc, docs.rs, cargo doc", "beginner"],
+]
+
+# ===================================================================== 03
+[[chapter]]
+key = "03"
+dir = "03-RUST-FUNDAMENTALS"
+title_ru = "Основы языка"
+title_en = "Rust fundamentals"
+summary_ru = "Переменные, типы, функции, выражения, управление потоком выполнения и модули."
+summary_en = "Variables, types, functions, expressions, control flow and modules."
+lessons = [
+  ["variables-and-mutability", "Переменные, изменяемость и затенение", "Variables, mutability and shadowing", "beginner"],
+  ["scalar-types", "Скалярные типы: числа, bool, char", "Scalar types: numbers, bool, char", "beginner"],
+  ["compound-types", "Кортежи и массивы", "Tuples and arrays", "beginner"],
+  ["functions", "Функции", "Functions", "beginner"],
+  ["expressions-and-statements", "Выражения и инструкции", "Expressions and statements", "beginner"],
+  ["control-flow", "Условия и циклы", "Conditionals and loops", "beginner"],
+  ["comments-and-doc-comments", "Комментарии и документирующие комментарии", "Comments and doc comments", "beginner"],
+  ["arithmetic-and-overflow", "Арифметика, приведение типов и переполнение", "Arithmetic, casts and overflow", "intermediate"],
+  ["modules-and-paths", "Модули, пути и видимость", "Modules, paths and visibility", "beginner"],
+]
+
+# ===================================================================== 04
+[[chapter]]
+key = "04"
+dir = "04-OWNERSHIP-SYSTEM"
+title_ru = "Система владения"
+title_en = "The ownership system"
+summary_ru = "Главная идея Rust: как язык управляет памятью без сборщика мусора и почему компилятор отклоняет некоторые программы."
+summary_en = "Rust's central idea: managing memory without a garbage collector, and why the compiler rejects some programs."
+lessons = [
+  ["stack-and-heap", "Стек и куча", "The stack and the heap", "beginner"],
+  ["ownership-rules", "Правила владения", "Ownership rules", "beginner"],
+  ["move-copy-clone", "Перемещение, Copy и Clone", "Move, Copy and Clone", "beginner"],
+  ["references-and-borrowing", "Ссылки и заимствование", "References and borrowing", "beginner"],
+  ["slices", "Срезы", "Slices", "beginner"],
+  ["lifetimes-basics", "Времена жизни: основы", "Lifetimes: the basics", "intermediate"],
+  ["lifetime-elision", "Правила вывода времён жизни", "Lifetime elision", "intermediate"],
+  ["borrow-checker-patterns", "Как работать с анализатором заимствований", "Working with the borrow checker", "intermediate"],
+  ["drop-and-raii", "Drop и RAII", "Drop and RAII", "intermediate"],
+  ["advanced-lifetimes", "Продвинутые времена жизни: 'static, вариантность, HRTB", "Advanced lifetimes: 'static, variance, HRTB", "advanced"],
+]
+
+# ===================================================================== 05
+[[chapter]]
+key = "05"
+dir = "05-DATA-STRUCTURES"
+title_ru = "Данные и коллекции"
+title_en = "Data structures"
+summary_ru = "Собственные типы, перечисления, сопоставление с образцом, строки и коллекции стандартной библиотеки."
+summary_en = "Your own types, enums, pattern matching, strings and the standard collections."
+lessons = [
+  ["structs", "Структуры", "Structs", "beginner"],
+  ["methods-and-impl", "Методы и блоки impl", "Methods and impl blocks", "beginner"],
+  ["enums", "Перечисления", "Enums", "beginner"],
+  ["option", "Option вместо null", "Option instead of null", "beginner"],
+  ["pattern-matching", "Сопоставление с образцом: match, if let, let else", "Pattern matching: match, if let, let else", "beginner"],
+  ["strings", "Строки: String, &str и UTF-8", "Strings: String, &str and UTF-8", "beginner"],
+  ["vec", "Вектор Vec<T>", "Vectors: Vec<T>", "beginner"],
+  ["hashmap-and-btreemap", "HashMap и BTreeMap", "HashMap and BTreeMap", "beginner"],
+  ["other-collections", "VecDeque, HashSet, BinaryHeap и другие коллекции", "VecDeque, HashSet, BinaryHeap and other collections", "intermediate"],
+  ["iterators", "Итераторы", "Iterators", "beginner"],
+  ["closures", "Замыкания", "Closures", "beginner"],
+  ["type-driven-design", "Проектирование через типы: newtype и недопустимые состояния", "Type-driven design: newtypes and invalid states", "intermediate"],
+]
+
+# ===================================================================== 06
+[[chapter]]
+key = "06"
+dir = "06-ERROR-HANDLING"
+title_ru = "Обработка ошибок"
+title_en = "Error handling"
+summary_ru = "Паника и Result, оператор ?, собственные типы ошибок и разница между ошибками в библиотеке и в приложении."
+summary_en = "Panics and Result, the ? operator, custom error types, and errors in libraries versus applications."
+lessons = [
+  ["panic", "Паника и когда она допустима", "Panics and when they are acceptable", "beginner"],
+  ["result-and-question-mark", "Result и оператор ?", "Result and the ? operator", "beginner"],
+  ["custom-error-types", "Собственные типы ошибок", "Custom error types", "intermediate"],
+  ["error-trait-and-conversion", "Трейт Error и преобразование ошибок", "The Error trait and error conversion", "intermediate"],
+  ["thiserror-and-anyhow", "thiserror и anyhow", "thiserror and anyhow", "intermediate"],
+  ["error-design", "Проектирование ошибок в библиотеках и приложениях", "Designing errors for libraries and applications", "advanced"],
+]
+
+# ===================================================================== 07
+[[chapter]]
+key = "07"
+dir = "07-GENERICS-AND-TRAITS"
+title_ru = "Обобщённые типы и трейты"
+title_en = "Generics and traits"
+summary_ru = "Как писать код один раз для многих типов и описывать общее поведение."
+summary_en = "Writing code once for many types and describing shared behavior."
+lessons = [
+  ["generics", "Обобщённые типы", "Generics", "beginner"],
+  ["traits", "Трейты", "Traits", "beginner"],
+  ["trait-bounds", "Ограничения трейтов и where", "Trait bounds and where clauses", "intermediate"],
+  ["standard-traits", "Стандартные трейты: Debug, Clone, PartialEq, Ord, Hash, Default", "Standard traits: Debug, Clone, PartialEq, Ord, Hash, Default", "intermediate"],
+  ["conversion-traits", "From, Into, TryFrom, AsRef", "From, Into, TryFrom, AsRef", "intermediate"],
+  ["operator-overloading", "Перегрузка операторов", "Operator overloading", "intermediate"],
+  ["trait-objects", "Трейт-объекты и dyn", "Trait objects and dyn", "intermediate"],
+  ["associated-items", "Ассоциированные типы и константы", "Associated types and constants", "intermediate"],
+  ["implementing-iterator", "Реализация Iterator", "Implementing Iterator", "intermediate"],
+  ["const-generics", "Константные параметры", "Const generics", "intermediate"],
+  ["coherence-and-orphan-rule", "Когерентность и правило сироты", "Coherence and the orphan rule", "advanced"],
+  ["advanced-traits", "GAT, супертрейты и обобщённые реализации", "GATs, supertraits and blanket implementations", "advanced"],
+]
+
+# ===================================================================== 08
+[[chapter]]
+key = "08"
+dir = "08-ADVANCED-FEATURES"
+title_ru = "Продвинутые возможности"
+title_en = "Advanced features"
+summary_ru = "Умные указатели, внутренняя изменяемость, макросы и продвинутые возможности системы типов."
+summary_en = "Smart pointers, interior mutability, macros and advanced type-system features."
+lessons = [
+  ["smart-pointers-box", "Box<T> и рекурсивные типы", "Box<T> and recursive types", "intermediate"],
+  ["rc-and-arc", "Rc и Arc: разделяемое владение", "Rc and Arc: shared ownership", "intermediate"],
+  ["interior-mutability", "Внутренняя изменяемость: Cell и RefCell", "Interior mutability: Cell and RefCell", "intermediate"],
+  ["declarative-macros", "Декларативные макросы macro_rules!", "Declarative macros with macro_rules!", "intermediate"],
+  ["procedural-macros", "Процедурные макросы", "Procedural macros", "advanced"],
+  ["advanced-patterns", "Продвинутые образцы", "Advanced patterns", "intermediate"],
+  ["advanced-types", "Псевдонимы типов, тип !, типы без размера", "Type aliases, the never type, dynamically sized types", "advanced"],
+  ["function-pointers", "Указатели на функции и возврат замыканий", "Function pointers and returning closures", "intermediate"],
+  ["pin-and-self-referential", "Pin и самоссылающиеся типы", "Pin and self-referential types", "advanced"],
+  ["phantom-and-typestate", "PhantomData и состояния в типах", "PhantomData and typestate", "advanced"],
+]
+
+# ===================================================================== 09
+[[chapter]]
+key = "09"
+dir = "09-MEMORY-AND-INTERNALS"
+title_ru = "Память и внутреннее устройство"
+title_en = "Memory and internals"
+summary_ru = "Как данные лежат в памяти, во что компилируются абстракции и как устроен компилятор."
+summary_en = "How data is laid out in memory, what abstractions compile to and how the compiler works."
+lessons = [
+  ["memory-layout", "Размещение данных: размер, выравнивание, repr", "Memory layout: size, alignment, repr", "intermediate"],
+  ["zero-cost-abstractions", "Абстракции с нулевой стоимостью на практике", "Zero-cost abstractions in practice", "intermediate"],
+  ["monomorphization-and-dispatch", "Мономорфизация и динамическая диспетчеризация", "Monomorphization and dynamic dispatch", "intermediate"],
+  ["niche-optimization", "Оптимизация ниш и размер Option", "Niche optimization and the size of Option", "advanced"],
+  ["drop-order-and-leaks", "Порядок Drop и утечки памяти", "Drop order and memory leaks", "advanced"],
+  ["allocators", "Аллокаторы", "Allocators", "advanced"],
+  ["compilation-pipeline", "Как компилируется Rust: HIR, MIR, LLVM", "How Rust compiles: HIR, MIR, LLVM", "advanced"],
+]
+
+# ===================================================================== 10
+[[chapter]]
+key = "10"
+dir = "10-CONCURRENCY-AND-ASYNC"
+title_ru = "Многопоточность и асинхронность"
+title_en = "Concurrency and async"
+summary_ru = "Потоки, каналы, общие данные, Send и Sync, атомарные операции и асинхронный код на Tokio."
+summary_en = "Threads, channels, shared state, Send and Sync, atomics and async code with Tokio."
+lessons = [
+  ["threads", "Потоки", "Threads", "intermediate"],
+  ["scoped-threads", "Потоки с ограниченной областью: thread::scope", "Scoped threads: thread::scope", "intermediate"],
+  ["message-passing", "Каналы", "Channels", "intermediate"],
+  ["shared-state", "Mutex, RwLock и Arc", "Mutex, RwLock and Arc", "intermediate"],
+  ["send-and-sync", "Send и Sync", "Send and Sync", "intermediate"],
+  ["atomics-and-memory-ordering", "Атомарные операции и порядок памяти", "Atomics and memory ordering", "advanced"],
+  ["rayon", "Параллельная обработка данных с Rayon", "Data parallelism with Rayon", "intermediate"],
+  ["async-basics", "Основы async/await", "async/await basics", "intermediate"],
+  ["futures-and-executors", "Future и исполнители", "Futures and executors", "advanced"],
+  ["tokio", "Tokio на практике", "Tokio in practice", "intermediate"],
+  ["async-patterns", "Отмена, тайм-ауты, select и обратное давление", "Cancellation, timeouts, select and backpressure", "advanced"],
+]
+
+# ===================================================================== 11
+[[chapter]]
+key = "11"
+dir = "11-UNSAFE-AND-FFI"
+title_ru = "Небезопасный код и FFI"
+title_en = "Unsafe code and FFI"
+summary_ru = "Что разрешает unsafe, как строить безопасные абстракции и как связать Rust с C, Python и другими языками."
+summary_en = "What unsafe allows, how to build safe abstractions, and how to connect Rust with C, Python and other languages."
+lessons = [
+  ["unsafe-superpowers", "Что разрешает unsafe", "What unsafe allows", "advanced"],
+  ["raw-pointers", "Сырые указатели", "Raw pointers", "advanced"],
+  ["safe-abstractions", "Безопасные абстракции над unsafe", "Safe abstractions over unsafe code", "advanced"],
+  ["undefined-behavior-and-miri", "Неопределённое поведение и Miri", "Undefined behavior and Miri", "advanced"],
+  ["ffi-calling-c", "Вызов C из Rust", "Calling C from Rust", "advanced"],
+  ["ffi-exposing-rust", "Библиотека на Rust для C", "Exposing a Rust library to C", "advanced"],
+  ["bindgen-and-cbindgen", "bindgen и cbindgen", "bindgen and cbindgen", "advanced"],
+  ["rust-from-other-languages", "Rust в Python (PyO3), Node.js и других языках", "Rust from Python (PyO3), Node.js and other languages", "intermediate"],
+]
+
+# ===================================================================== 12
+[[chapter]]
+key = "12"
+dir = "12-CARGO-AND-ECOSYSTEM"
+title_ru = "Cargo и экосистема"
+title_en = "Cargo and the ecosystem"
+summary_ru = "Пакеты, зависимости, рабочие пространства, профили сборки, публикация и основные крейты."
+summary_en = "Packages, dependencies, workspaces, build profiles, publishing and the essential crates."
+lessons = [
+  ["packages-and-crates", "Пакеты, крейты и модули", "Packages, crates and modules", "beginner"],
+  ["dependencies-and-semver", "Зависимости и SemVer", "Dependencies and SemVer", "beginner"],
+  ["cargo-features", "Features в Cargo", "Cargo features", "intermediate"],
+  ["workspaces", "Рабочие пространства", "Workspaces", "intermediate"],
+  ["profiles-and-build-config", "Профили сборки и настройка", "Build profiles and configuration", "intermediate"],
+  ["build-scripts", "Сценарии сборки build.rs", "Build scripts: build.rs", "advanced"],
+  ["rustdoc", "Документация с rustdoc", "Documenting with rustdoc", "beginner"],
+  ["publishing", "Публикация на crates.io", "Publishing to crates.io", "intermediate"],
+  ["essential-crates", "Обзор основных крейтов", "A tour of essential crates", "beginner"],
+  ["cross-compilation", "Кросс-компиляция", "Cross-compilation", "advanced"],
+]
+
+# ===================================================================== 13
+[[chapter]]
+key = "13"
+dir = "13-TESTING-AND-QUALITY"
+title_ru = "Тестирование и качество"
+title_en = "Testing and quality"
+summary_ru = "Модульные, интеграционные и документационные тесты, тестирование свойств, фаззинг, бенчмарки и CI."
+summary_en = "Unit, integration and doc tests, property testing, fuzzing, benchmarks and CI."
+lessons = [
+  ["unit-tests", "Модульные тесты", "Unit tests", "beginner"],
+  ["integration-tests", "Интеграционные тесты", "Integration tests", "beginner"],
+  ["doc-tests", "Тесты в документации", "Doc tests", "beginner"],
+  ["property-testing", "Тестирование свойств с proptest", "Property testing with proptest", "intermediate"],
+  ["fuzzing", "Фаззинг", "Fuzzing", "advanced"],
+  ["benchmarks", "Бенчмарки с criterion", "Benchmarks with criterion", "intermediate"],
+  ["clippy-lints", "Линты Clippy и собственные правила проекта", "Clippy lints and project rules", "intermediate"],
+  ["code-coverage", "Покрытие кода", "Code coverage", "intermediate"],
+  ["ci-for-rust", "CI для проекта на Rust", "CI for a Rust project", "intermediate"],
+]
+
+# ===================================================================== 14
+[[chapter]]
+key = "14"
+dir = "14-PERFORMANCE"
+title_ru = "Производительность"
+title_en = "Performance"
+summary_ru = "Как измерять, где искать узкие места и как переписать медленную часть программы на Rust."
+summary_en = "How to measure, where to find bottlenecks and how to rewrite a slow part of a program in Rust."
+lessons = [
+  ["measure-first", "Сначала измерить: профилирование", "Measure first: profiling", "intermediate"],
+  ["fewer-allocations", "Меньше выделений памяти", "Fewer allocations", "intermediate"],
+  ["data-oriented-design", "Данные и кэш процессора", "Data and the CPU cache", "advanced"],
+  ["iterators-and-vectorization", "Итераторы, циклы и автовекторизация", "Iterators, loops and auto-vectorization", "advanced"],
+  ["simd", "SIMD", "SIMD", "advanced"],
+  ["release-optimizations", "LTO, codegen-units и PGO", "LTO, codegen-units and PGO", "advanced"],
+  ["rewriting-hot-paths", "Переписать горячий участок на Rust: методика", "Rewriting a hot path in Rust: a method", "intermediate"],
+  ["binary-size", "Размер исполняемого файла", "Binary size", "intermediate"],
+]
+
+# ===================================================================== 15
+[[chapter]]
+key = "15"
+dir = "15-SOFTWARE-ARCHITECTURE"
+title_ru = "Архитектура программ"
+title_en = "Software architecture"
+summary_ru = "Структура проекта, проектирование API, тестируемость, конечные автоматы и постепенный перенос кода на Rust."
+summary_en = "Project structure, API design, testability, state machines and gradual migration to Rust."
+lessons = [
+  ["project-structure", "Структура проекта", "Project structure", "intermediate"],
+  ["api-design", "Проектирование API", "API design", "intermediate"],
+  ["application-errors-and-config", "Ошибки и конфигурация приложения", "Application errors and configuration", "intermediate"],
+  ["traits-for-testability", "Трейты для подмены зависимостей и тестов", "Traits for dependency substitution and tests", "intermediate"],
+  ["state-machines", "Конечные автоматы на типах", "State machines with types", "advanced"],
+  ["plugin-architecture", "Расширяемость и плагины", "Extensibility and plugins", "advanced"],
+  ["incremental-migration", "Постепенный перенос кодовой базы на Rust", "Migrating a codebase to Rust incrementally", "advanced"],
+]
+
+# ===================================================================== 16
+[[chapter]]
+key = "16"
+dir = "16-SPECIALIZATIONS"
+title_ru = "Специализации"
+title_en = "Specializations"
+summary_ru = "Rust в конкретных областях: системные утилиты, серверы, игры, встраиваемые системы, WebAssembly, данные, высокопроизводительные вычисления, сети и безопасность."
+summary_en = "Rust in specific fields: system tools, servers, games, embedded, WebAssembly, data, high-performance computing, networking and security."
+
+[[chapter.section]]
+dir = "systems"
+title_ru = "Системное программирование и CLI"
+title_en = "Systems programming and CLI"
+summary_ru = "Утилиты командной строки, файлы, процессы и интерфейсы операционной системы."
+summary_en = "Command-line tools, files, processes and operating-system interfaces."
+lessons = [
+  ["cli-with-clap", "Утилита командной строки с clap", "A command-line tool with clap", "intermediate"],
+  ["files-and-processes", "Файлы, каталоги и процессы", "Files, directories and processes", "intermediate"],
+  ["os-interfaces", "Сигналы, переменные окружения и платформенный код", "Signals, environment and platform-specific code", "advanced"],
+]
+
+[[chapter.section]]
+dir = "backend"
+title_ru = "Серверная разработка"
+title_en = "Backend development"
+summary_ru = "HTTP-сервисы, сериализация, базы данных, наблюдаемость и развёртывание."
+summary_en = "HTTP services, serialization, databases, observability and deployment."
+lessons = [
+  ["serde", "Сериализация с serde", "Serialization with serde", "intermediate"],
+  ["http-with-axum", "HTTP-сервис на axum", "An HTTP service with axum", "intermediate"],
+  ["databases-with-sqlx", "Базы данных с sqlx", "Databases with sqlx", "intermediate"],
+  ["observability-with-tracing", "Журналирование и трассировка с tracing", "Logging and tracing with tracing", "intermediate"],
+  ["backend-deployment", "Сборка и развёртывание сервиса", "Building and deploying a service", "intermediate"],
+]
+
+[[chapter.section]]
+dir = "game-development"
+title_ru = "Разработка игр"
+title_en = "Game development"
+summary_ru = "Игровой цикл, архитектура ECS на Bevy и вывод графики."
+summary_en = "The game loop, ECS architecture with Bevy and rendering."
+lessons = [
+  ["game-loop", "Игровой цикл и время кадра", "The game loop and frame time", "intermediate"],
+  ["bevy-ecs", "ECS на Bevy", "ECS with Bevy", "intermediate"],
+  ["rendering-with-wgpu", "Графика с wgpu", "Graphics with wgpu", "advanced"],
+]
+
+[[chapter.section]]
+dir = "embedded"
+title_ru = "Встраиваемые системы"
+title_en = "Embedded systems"
+summary_ru = "Программы без стандартной библиотеки, embedded-hal, RTIC и Embassy."
+summary_en = "Programs without the standard library, embedded-hal, RTIC and Embassy."
+lessons = [
+  ["no-std", "Программы без std", "Programs without std", "advanced"],
+  ["embedded-hal", "embedded-hal и драйверы", "embedded-hal and drivers", "advanced"],
+  ["rtic-and-embassy", "RTIC и Embassy", "RTIC and Embassy", "advanced"],
+]
+
+[[chapter.section]]
+dir = "webassembly"
+title_ru = "WebAssembly"
+title_en = "WebAssembly"
+summary_ru = "Компиляция в Wasm, взаимодействие с JavaScript и WASI."
+summary_en = "Compiling to Wasm, JavaScript interop and WASI."
+lessons = [
+  ["wasm-basics", "Основы WebAssembly", "WebAssembly basics", "intermediate"],
+  ["wasm-bindgen", "wasm-bindgen и JavaScript", "wasm-bindgen and JavaScript", "intermediate"],
+  ["wasi", "WASI и Wasm вне браузера", "WASI and Wasm outside the browser", "advanced"],
+]
+
+[[chapter.section]]
+dir = "data-and-ml"
+title_ru = "Данные и машинное обучение"
+title_en = "Data and machine learning"
+summary_ru = "Таблицы с Polars, массивы с ndarray и машинное обучение на Candle и Burn."
+summary_en = "Data frames with Polars, arrays with ndarray and machine learning with Candle and Burn."
+lessons = [
+  ["polars", "Обработка таблиц с Polars", "Data frames with Polars", "intermediate"],
+  ["ndarray", "Многомерные массивы с ndarray", "N-dimensional arrays with ndarray", "intermediate"],
+  ["ml-with-candle-and-burn", "Машинное обучение: Candle и Burn", "Machine learning: Candle and Burn", "advanced"],
+]
+
+[[chapter.section]]
+dir = "high-performance"
+title_ru = "Высокопроизводительные вычисления"
+title_en = "High-performance computing"
+summary_ru = "Параллельные алгоритмы, вычисления на GPU и численные методы."
+summary_en = "Parallel algorithms, GPU computing and numerics."
+lessons = [
+  ["parallel-patterns", "Шаблоны параллельных вычислений", "Parallel computing patterns", "advanced"],
+  ["gpu-computing", "Вычисления на GPU", "GPU computing", "advanced"],
+  ["numerics", "Численные методы и точность", "Numerics and precision", "advanced"],
+]
+
+[[chapter.section]]
+dir = "networking-and-security"
+title_ru = "Сети и безопасность"
+title_en = "Networking and security"
+summary_ru = "TCP и UDP, TLS на rustls, криптографические крейты и безопасное программирование."
+summary_en = "TCP and UDP, TLS with rustls, cryptography crates and secure coding."
+lessons = [
+  ["tcp-and-udp", "TCP и UDP", "TCP and UDP", "intermediate"],
+  ["tls-with-rustls", "TLS с rustls", "TLS with rustls", "advanced"],
+  ["cryptography-crates", "Криптографические крейты", "Cryptography crates", "advanced"],
+  ["secure-coding", "Безопасное программирование на Rust", "Secure coding in Rust", "advanced"],
+]
+
+# ===================================================================== 17
+[[chapter]]
+key = "17"
+dir = "17-REFERENCE"
+title_ru = "Справочник"
+title_en = "Reference"
+summary_ru = "Краткие справочные страницы: синтаксис, стандартная библиотека, Cargo, компилятор, атрибуты, ключевые слова, макросы и коды ошибок."
+summary_en = "Short reference pages: syntax, standard library, Cargo, compiler, attributes, keywords, macros and error codes."
+type = "reference"
+
+[[chapter.section]]
+dir = "language"
+summary_ru = "Синтаксис языка в сжатом виде: для поиска, а не для первого знакомства."
+summary_en = "The language syntax in compact form: for lookup, not for first reading."
+title_ru = "Язык"
+title_en = "Language"
+type = "reference"
+lessons = [["syntax-reference", "Синтаксис одной страницей", "Syntax on one page", "beginner"]]
+
+[[chapter.section]]
+dir = "standard-library"
+summary_ru = "Где в стандартной библиотеке искать нужный тип или функцию."
+summary_en = "Where to find a type or function in the standard library."
+title_ru = "Стандартная библиотека"
+title_en = "Standard library"
+type = "reference"
+lessons = [["std-map", "Карта стандартной библиотеки", "Map of the standard library", "beginner"]]
+
+[[chapter.section]]
+dir = "cargo"
+summary_ru = "Команды Cargo и поля Cargo.toml."
+summary_en = "Cargo commands and Cargo.toml fields."
+title_ru = "Cargo"
+title_en = "Cargo"
+type = "reference"
+lessons = [
+  ["cargo-commands", "Команды Cargo", "Cargo commands", "beginner"],
+  ["cargo-manifest", "Поля Cargo.toml", "Cargo.toml fields", "beginner"],
+]
+
+[[chapter.section]]
+dir = "compiler"
+summary_ru = "Флаги и настройки компилятора rustc."
+summary_en = "Flags and settings of the rustc compiler."
+title_ru = "Компилятор"
+title_en = "Compiler"
+type = "reference"
+lessons = [["rustc-flags", "Флаги rustc", "rustc flags", "intermediate"]]
+
+[[chapter.section]]
+dir = "attributes"
+summary_ru = "Встроенные атрибуты: что делает каждый и где он допустим."
+summary_en = "Built-in attributes: what each does and where it is allowed."
+title_ru = "Атрибуты"
+title_en = "Attributes"
+type = "reference"
+lessons = [["attributes-reference", "Атрибуты", "Attributes", "intermediate"]]
+
+[[chapter.section]]
+dir = "keywords"
+summary_ru = "Все ключевые слова Rust с короткими пояснениями."
+summary_en = "All Rust keywords with short explanations."
+title_ru = "Ключевые слова"
+title_en = "Keywords"
+type = "reference"
+lessons = [["keywords-reference", "Ключевые слова Rust", "Rust keywords", "beginner"]]
+
+[[chapter.section]]
+dir = "macros"
+summary_ru = "Макросы стандартной библиотеки: `println!`, `vec!`, `assert!` и другие."
+summary_en = "Standard library macros: `println!`, `vec!`, `assert!` and others."
+title_ru = "Макросы стандартной библиотеки"
+title_en = "Standard macros"
+type = "reference"
+lessons = [["std-macros", "Макросы стандартной библиотеки", "Standard library macros", "beginner"]]
+
+[[chapter.section]]
+dir = "error-codes"
+summary_ru = "Ошибки компилятора, которые чаще всего встречаются новичкам, и как их исправить."
+summary_en = "The compiler errors beginners meet most often, and how to fix them."
+title_ru = "Коды ошибок"
+title_en = "Error codes"
+type = "reference"
+lessons = [["common-error-codes", "Частые ошибки компилятора", "Common compiler errors", "beginner"]]
+
+# ===================================================================== 18
+[[chapter]]
+key = "18"
+dir = "18-PRACTICE"
+title_ru = "Практика"
+title_en = "Practice"
+summary_ru = "Упражнения к главам, решения, примеры кода и проекты для самостоятельной работы."
+summary_en = "Exercises for each chapter, solutions, code examples and projects."
+
+[[chapter.section]]
+dir = "exercises"
+summary_ru = "Задачи к главам. Решайте после урока, не подглядывая в решения."
+summary_en = "Exercises for each chapter. Solve them after the lesson, before looking at the solutions."
+title_ru = "Упражнения"
+title_en = "Exercises"
+type = "exercise"
+lessons = [
+  ["exercises-fundamentals", "Упражнения: основы языка", "Exercises: fundamentals", "beginner"],
+  ["exercises-ownership", "Упражнения: владение и заимствование", "Exercises: ownership and borrowing", "beginner"],
+  ["exercises-data-structures", "Упражнения: данные и коллекции", "Exercises: data structures", "beginner"],
+  ["exercises-errors", "Упражнения: обработка ошибок", "Exercises: error handling", "beginner"],
+  ["exercises-traits", "Упражнения: обобщённые типы и трейты", "Exercises: generics and traits", "intermediate"],
+  ["exercises-concurrency", "Упражнения: многопоточность", "Exercises: concurrency", "intermediate"],
+]
+
+[[chapter.section]]
+dir = "solutions"
+summary_ru = "Решения упражнений с объяснением, почему выбран именно такой вариант."
+summary_en = "Solutions to the exercises, with the reasoning behind each choice."
+title_ru = "Решения"
+title_en = "Solutions"
+type = "solution"
+lessons = [
+  ["solutions-fundamentals", "Решения: основы языка", "Solutions: fundamentals", "beginner"],
+  ["solutions-ownership", "Решения: владение и заимствование", "Solutions: ownership and borrowing", "beginner"],
+]
+
+[[chapter.section]]
+dir = "code-examples"
+summary_ru = "Пакеты Cargo с кодом, который не помещается в урок. Все они собираются командой check --cargo."
+summary_en = "Cargo packages with code too large for a lesson. All of them build with check --cargo."
+title_ru = "Примеры кода"
+title_en = "Code examples"
+type = "guide"
+lessons = []
+
+[[chapter.section]]
+dir = "projects"
+summary_ru = "Проекты на несколько вечеров, которые собирают знания из нескольких глав."
+summary_en = "Projects for several evenings that combine knowledge from several chapters."
+title_ru = "Проекты"
+title_en = "Projects"
+type = "project"
+lessons = [
+  ["project-text-search", "Проект: поиск по файлам", "Project: a file search tool", "beginner"],
+  ["project-json-parser", "Проект: парсер JSON", "Project: a JSON parser", "intermediate"],
+  ["project-key-value-store", "Проект: хранилище ключ-значение", "Project: a key-value store", "intermediate"],
+  ["project-http-server", "Проект: многопоточный HTTP-сервер", "Project: a multithreaded HTTP server", "intermediate"],
+  ["project-async-chat", "Проект: асинхронный чат на Tokio", "Project: an async chat with Tokio", "advanced"],
+  ["project-python-extension", "Проект: ускорить модуль Python с PyO3", "Project: speed up a Python module with PyO3", "intermediate"],
+  ["project-wasm-life", "Проект: «Жизнь» Конвея в браузере на Wasm", "Project: Conway's Game of Life in the browser with Wasm", "intermediate"],
+  ["project-embedded-blink", "Проект: светодиод на микроконтроллере", "Project: blinking an LED on a microcontroller", "advanced"],
+]
+
+# ===================================================================== 19
+[[chapter]]
+key = "19"
+dir = "19-APPENDICES"
+title_ru = "Приложения"
+title_en = "Appendices"
+summary_ru = "Глоссарий, редакции языка, руководства по переходу с других языков и список ресурсов."
+summary_en = "Glossary, language editions, migration guides from other languages and resources."
+
+[[chapter.section]]
+dir = "glossary"
+readme_type = "guide"
+title_ru = "Глоссарий"
+title_en = "Glossary"
+
+[[chapter.section]]
+dir = "editions"
+summary_ru = "Что изменилось в каждой редакции языка и как перевести проект на новую."
+summary_en = "What changed in each edition and how to move a project to a newer one."
+title_ru = "Редакции Rust"
+title_en = "Rust editions"
+type = "reference"
+lessons = [["editions-overview", "Редакции 2015, 2018, 2021 и 2024", "Editions 2015, 2018, 2021 and 2024", "intermediate"]]
+
+[[chapter.section]]
+dir = "migration-guides"
+summary_ru = "Как перенести привычки из другого языка и какие из них Rust не примет."
+summary_en = "How to carry habits over from another language, and which ones Rust will reject."
+title_ru = "Переход с других языков"
+title_en = "Coming from other languages"
+type = "guide"
+lessons = [
+  ["from-python", "Rust для программистов на Python", "Rust for Python programmers", "beginner", "guide"],
+  ["from-cpp", "Rust для программистов на C и C++", "Rust for C and C++ programmers", "beginner", "guide"],
+  ["from-go", "Rust для программистов на Go", "Rust for Go programmers", "beginner", "guide"],
+  ["from-java-and-csharp", "Rust для программистов на Java и C#", "Rust for Java and C# programmers", "beginner", "guide"],
+  ["from-javascript", "Rust для программистов на JavaScript и TypeScript", "Rust for JavaScript and TypeScript programmers", "beginner", "guide"],
+]
+
+[[chapter.section]]
+dir = "resources"
+summary_ru = "Книги, курсы и сайты для продолжения обучения."
+summary_en = "Books, courses and sites for further study."
+title_ru = "Ресурсы"
+title_en = "Resources"
+type = "guide"
+lessons = [["further-reading", "Что читать дальше", "Further reading", "beginner", "guide"]]
+
+# ================================================================== tracks
+# Маршрут — упорядоченный список: "chapter:04", "section:16/backend",
+# "lesson:rayon". Маршруты отображаются в 00-FOUNDATION/roadmap.
+
+[[track]]
+key = "core"
+title_ru = "Общая часть"
+title_en = "Common core"
+goal_ru = "Обязательная база для любого маршрута."
+goal_en = "The required base for every route."
+items = ["chapter:01", "chapter:02", "chapter:03", "chapter:04", "chapter:05", "chapter:06", "chapter:07", "lesson:exercises-fundamentals", "lesson:exercises-ownership", "lesson:project-text-search"]
+
+[[track]]
+key = "speed"
+title_ru = "Ускорить существующую программу"
+title_en = "Speeding up an existing program"
+goal_ru = "Переписать медленную часть программы на Python, JavaScript или Java на Rust и встроить её обратно."
+goal_en = "Rewrite a slow part of a Python, JavaScript or Java program in Rust and plug it back in."
+items = ["lesson:measure-first", "lesson:rewriting-hot-paths", "lesson:zero-cost-abstractions", "lesson:memory-layout", "lesson:fewer-allocations", "lesson:iterators-and-vectorization", "lesson:rayon", "lesson:rust-from-other-languages", "lesson:release-optimizations", "lesson:benchmarks", "lesson:project-python-extension", "lesson:incremental-migration"]
+
+[[track]]
+key = "backend"
+title_ru = "Серверная разработка"
+title_en = "Backend development"
+goal_ru = "Писать и сопровождать HTTP-сервисы на Rust."
+goal_en = "Build and maintain HTTP services in Rust."
+items = ["chapter:12", "chapter:13", "lesson:threads", "lesson:shared-state", "lesson:send-and-sync", "lesson:async-basics", "lesson:tokio", "lesson:async-patterns", "section:16/backend", "lesson:project-async-chat", "chapter:15"]
+
+[[track]]
+key = "systems"
+title_ru = "Системные утилиты и CLI"
+title_en = "System tools and CLI"
+goal_ru = "Писать быстрые надёжные утилиты командной строки и системные программы."
+goal_en = "Write fast, reliable command-line tools and system programs."
+items = ["chapter:12", "chapter:13", "section:16/systems", "chapter:09", "chapter:11", "lesson:project-key-value-store"]
+
+[[track]]
+key = "gamedev"
+title_ru = "Разработка игр"
+title_en = "Game development"
+goal_ru = "Делать игры и интерактивную графику."
+goal_en = "Make games and interactive graphics."
+items = ["chapter:08", "lesson:data-oriented-design", "lesson:measure-first", "section:16/game-development", "lesson:project-wasm-life"]
+
+[[track]]
+key = "embedded"
+title_ru = "Встраиваемые системы"
+title_en = "Embedded systems"
+goal_ru = "Программировать микроконтроллеры без операционной системы."
+goal_en = "Program microcontrollers without an operating system."
+items = ["chapter:09", "chapter:11", "lesson:cross-compilation", "section:16/embedded", "lesson:project-embedded-blink"]
+
+[[track]]
+key = "wasm"
+title_ru = "WebAssembly"
+title_en = "WebAssembly"
+goal_ru = "Запускать код на Rust в браузере и в средах WASI."
+goal_en = "Run Rust code in the browser and in WASI runtimes."
+items = ["chapter:12", "section:16/webassembly", "lesson:binary-size", "lesson:project-wasm-life"]
+
+[[track]]
+key = "data"
+title_ru = "Данные и машинное обучение"
+title_en = "Data and machine learning"
+goal_ru = "Обрабатывать большие объёмы данных и встраивать Rust в конвейеры на Python."
+goal_en = "Process large datasets and plug Rust into Python pipelines."
+items = ["lesson:rayon", "lesson:measure-first", "lesson:data-oriented-design", "lesson:rust-from-other-languages", "section:16/data-and-ml", "section:16/high-performance", "lesson:project-python-extension"]
+
+[[track]]
+key = "security"
+title_ru = "Сети и безопасность"
+title_en = "Networking and security"
+goal_ru = "Писать сетевые сервисы и программы, где важна защищённость."
+goal_en = "Write network services and security-sensitive software."
+items = ["chapter:10", "chapter:11", "lesson:fuzzing", "lesson:property-testing", "section:16/networking-and-security", "lesson:project-http-server"]

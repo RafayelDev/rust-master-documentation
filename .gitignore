@@ -1,0 +1,4 @@
+.editorial-cache/
+target/
+__pycache__/
+*.pyc

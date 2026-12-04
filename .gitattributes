@@ -1,0 +1,2 @@
+# Keep LF everywhere: translation hashes and snapshots are computed on file text.
+* text=auto eol=lf

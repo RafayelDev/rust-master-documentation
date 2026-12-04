@@ -1,0 +1,21 @@
+# Editorial checks on every push and pull request.
+# The same commands work locally; see CONTRIBUTING.md.
+name: editorial
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tool tests
+        run: python -m unittest discover -s tools/editorial/tests -v
+      - name: Documentation check (text, terms, RU/EN parity, links, code)
+        run: python tools/editorial/cli.py check --cargo --min-severity warning
