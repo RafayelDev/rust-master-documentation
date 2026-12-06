@@ -6,7 +6,7 @@ level: beginner
 status: review
 prerequisites: [ownership-rules]
 edition: 2024
-source_hash: "b9147a10d00c"
+source_hash: "ac85f4966a1c"
 ---
 
 # References and borrowing
@@ -148,7 +148,7 @@ It looks as if appending at the end leaves the first element alone. But if the v
 
 **Modifying the collection a loop iterates over.** `for x in &v { v.push(*x); }` gives the same E0502: the loop holds a reference to the vector for the whole iteration. Collect the new elements into a separate vector and append them after the loop.
 
-**`&String` as a function parameter.** It works, but a function taking `&str` accepts more: `&String`, string literals and parts of strings. The next lesson of the chapter, "Slices", explains why a string slice is the better parameter type.
+**`&String` as a function parameter.** It works, but a function taking `&str` accepts more: `&String`, string literals and parts of strings. The next lesson of the chapter, [Slices](05-slices.en.md), explains why a string slice is the better parameter type.
 
 ## Exercises
 

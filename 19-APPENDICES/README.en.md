@@ -18,7 +18,7 @@ Glossary, language editions, migration guides from other languages and resources
 | Section | Planned | Written |
 |---|---|---|
 | [Glossary](glossary/README.en.md) | 0 | 0 |
-| [Rust editions](editions/README.en.md) | 1 | 0 |
-| [Coming from other languages](migration-guides/README.en.md) | 5 | 0 |
-| [Resources](resources/README.en.md) | 1 | 0 |
+| [Rust editions](editions/README.en.md) | 1 | 1 |
+| [Coming from other languages](migration-guides/README.en.md) | 5 | 5 |
+| [Resources](resources/README.en.md) | 1 | 1 |
 <!-- editorial:end lessons -->

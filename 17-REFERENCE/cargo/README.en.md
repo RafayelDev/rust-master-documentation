@@ -17,6 +17,6 @@ Cargo commands and Cargo.toml fields.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Cargo commands | beginner | planned |
-| 2 | Cargo.toml fields | beginner | planned |
+| 1 | [Cargo commands](01-cargo-commands.en.md) | beginner | in review |
+| 2 | [Cargo.toml fields](02-cargo-manifest.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

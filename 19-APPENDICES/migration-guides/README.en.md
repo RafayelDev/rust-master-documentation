@@ -17,9 +17,9 @@ How to carry habits over from another language, and which ones Rust will reject.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Rust for Python programmers | beginner | planned |
-| 2 | Rust for C and C++ programmers | beginner | planned |
-| 3 | Rust for Go programmers | beginner | planned |
-| 4 | Rust for Java and C# programmers | beginner | planned |
-| 5 | Rust for JavaScript and TypeScript programmers | beginner | planned |
+| 1 | [Rust for Python programmers](01-from-python.en.md) | beginner | in review |
+| 2 | [Rust for C and C++ programmers](02-from-cpp.en.md) | beginner | in review |
+| 3 | [Rust for Go programmers](03-from-go.en.md) | beginner | in review |
+| 4 | [Rust for Java and C# programmers](04-from-java-and-csharp.en.md) | beginner | in review |
+| 5 | [Rust for JavaScript and TypeScript programmers](05-from-javascript.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

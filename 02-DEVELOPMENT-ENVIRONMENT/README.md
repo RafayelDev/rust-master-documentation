@@ -16,11 +16,11 @@ status: draft
 <!-- editorial:begin lessons -->
 | № | Урок | Уровень | Статус |
 |---|---|---|---|
-| 1 | Установка Rust через rustup | начальный | в плане |
-| 2 | Первый проект на Cargo | начальный | в плане |
-| 3 | Редактор и rust-analyzer | начальный | в плане |
-| 4 | Наборы инструментов и компоненты: stable, beta, nightly | начальный | в плане |
-| 5 | rustfmt и Clippy | начальный | в плане |
-| 6 | Отладка: отладчик, dbg! и журналирование | средний | в плане |
-| 7 | Документация: rustup doc, docs.rs, cargo doc | начальный | в плане |
+| 1 | [Установка Rust через rustup](01-installing-rust.md) | начальный | на проверке |
+| 2 | [Первый проект на Cargo](02-first-project.md) | начальный | на проверке |
+| 3 | [Редактор и rust-analyzer](03-editors-and-rust-analyzer.md) | начальный | на проверке |
+| 4 | [Наборы инструментов и компоненты: stable, beta, nightly](04-toolchains-and-components.md) | начальный | на проверке |
+| 5 | [rustfmt и Clippy](05-rustfmt-and-clippy.md) | начальный | на проверке |
+| 6 | [Отладка: отладчик, dbg! и журналирование](06-debugging.md) | средний | на проверке |
+| 7 | [Документация: rustup doc, docs.rs, cargo doc](07-reading-documentation.md) | начальный | на проверке |
 <!-- editorial:end lessons -->

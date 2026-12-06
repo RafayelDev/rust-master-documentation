@@ -17,13 +17,13 @@ Unit, integration and doc tests, property testing, fuzzing, benchmarks and CI.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Unit tests | beginner | planned |
-| 2 | Integration tests | beginner | planned |
-| 3 | Doc tests | beginner | planned |
-| 4 | Property testing with proptest | intermediate | planned |
-| 5 | Fuzzing | advanced | planned |
-| 6 | Benchmarks with criterion | intermediate | planned |
-| 7 | Clippy lints and project rules | intermediate | planned |
-| 8 | Code coverage | intermediate | planned |
-| 9 | CI for a Rust project | intermediate | planned |
+| 1 | [Unit tests](01-unit-tests.en.md) | beginner | in review |
+| 2 | [Integration tests](02-integration-tests.en.md) | beginner | in review |
+| 3 | [Doc tests](03-doc-tests.en.md) | beginner | in review |
+| 4 | [Property testing with proptest](04-property-testing.en.md) | intermediate | in review |
+| 5 | [Fuzzing](05-fuzzing.en.md) | advanced | in review |
+| 6 | [Benchmarks with criterion](06-benchmarks.en.md) | intermediate | in review |
+| 7 | [Clippy lints and project rules](07-clippy-lints.en.md) | intermediate | in review |
+| 8 | [Code coverage](08-code-coverage.en.md) | intermediate | in review |
+| 9 | [CI for a Rust project](09-ci-for-rust.en.md) | intermediate | in review |
 <!-- editorial:end lessons -->

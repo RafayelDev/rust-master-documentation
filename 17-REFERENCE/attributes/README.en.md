@@ -17,5 +17,5 @@ Built-in attributes: what each does and where it is allowed.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Attributes | intermediate | planned |
+| 1 | [Attributes](01-attributes-reference.en.md) | intermediate | in review |
 <!-- editorial:end lessons -->

@@ -17,5 +17,5 @@ Flags and settings of the rustc compiler.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | rustc flags | intermediate | planned |
+| 1 | [rustc flags](01-rustc-flags.en.md) | intermediate | in review |
 <!-- editorial:end lessons -->

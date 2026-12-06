@@ -16,12 +16,12 @@ Rust в конкретных областях: системные утилиты
 <!-- editorial:begin lessons -->
 | Раздел | В плане | Написано |
 |---|---|---|
-| [Системное программирование и CLI](systems/README.md) | 3 | 0 |
-| [Серверная разработка](backend/README.md) | 5 | 0 |
-| [Разработка игр](game-development/README.md) | 3 | 0 |
-| [Встраиваемые системы](embedded/README.md) | 3 | 0 |
-| [WebAssembly](webassembly/README.md) | 3 | 0 |
-| [Данные и машинное обучение](data-and-ml/README.md) | 3 | 0 |
-| [Высокопроизводительные вычисления](high-performance/README.md) | 3 | 0 |
-| [Сети и безопасность](networking-and-security/README.md) | 4 | 0 |
+| [Системное программирование и CLI](systems/README.md) | 3 | 3 |
+| [Серверная разработка](backend/README.md) | 5 | 5 |
+| [Разработка игр](game-development/README.md) | 3 | 3 |
+| [Встраиваемые системы](embedded/README.md) | 3 | 3 |
+| [WebAssembly](webassembly/README.md) | 3 | 3 |
+| [Данные и машинное обучение](data-and-ml/README.md) | 3 | 3 |
+| [Высокопроизводительные вычисления](high-performance/README.md) | 3 | 3 |
+| [Сети и безопасность](networking-and-security/README.md) | 4 | 4 |
 <!-- editorial:end lessons -->

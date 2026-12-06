@@ -17,7 +17,7 @@ status: draft
 | Раздел | В плане | Написано |
 |---|---|---|
 | [Глоссарий](glossary/README.md) | 0 | 0 |
-| [Редакции Rust](editions/README.md) | 1 | 0 |
-| [Переход с других языков](migration-guides/README.md) | 5 | 0 |
-| [Ресурсы](resources/README.md) | 1 | 0 |
+| [Редакции Rust](editions/README.md) | 1 | 1 |
+| [Переход с других языков](migration-guides/README.md) | 5 | 5 |
+| [Ресурсы](resources/README.md) | 1 | 1 |
 <!-- editorial:end lessons -->

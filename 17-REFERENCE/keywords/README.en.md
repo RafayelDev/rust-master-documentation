@@ -17,5 +17,5 @@ All Rust keywords with short explanations.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Rust keywords | beginner | planned |
+| 1 | [Rust keywords](01-keywords-reference.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

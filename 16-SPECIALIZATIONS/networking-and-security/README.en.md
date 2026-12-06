@@ -17,8 +17,8 @@ TCP and UDP, TLS with rustls, cryptography crates and secure coding.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | TCP and UDP | intermediate | planned |
-| 2 | TLS with rustls | advanced | planned |
-| 3 | Cryptography crates | advanced | planned |
-| 4 | Secure coding in Rust | advanced | planned |
+| 1 | [TCP and UDP](01-tcp-and-udp.en.md) | intermediate | in review |
+| 2 | [TLS with rustls](02-tls-with-rustls.en.md) | advanced | in review |
+| 3 | [Cryptography crates](03-cryptography-crates.en.md) | advanced | in review |
+| 4 | [Secure coding in Rust](04-secure-coding.en.md) | advanced | in review |
 <!-- editorial:end lessons -->

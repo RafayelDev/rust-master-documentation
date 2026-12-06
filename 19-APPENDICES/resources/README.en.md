@@ -17,5 +17,5 @@ Books, courses and sites for further study.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Further reading | beginner | planned |
+| 1 | [Further reading](01-further-reading.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

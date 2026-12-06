@@ -173,6 +173,10 @@ class MarkdownTests(unittest.TestCase):
         self.assertNotIn("очень", text)
         self.assertEqual(len(doc.code_blocks), 1)
 
+    def test_heading_keeps_hash_inside_word(self):
+        doc = markdown.parse(Path("x.md"), "x.md", "# Java и C#\n\n## Раздел ##\n")
+        self.assertEqual([h.text for h in doc.headings], ["Java и C#", "Раздел"])
+
     def test_sentence_split_keeps_abbreviations(self):
         parts = [s for _, s in markdown.split_sentences("Это т. е. пример. Второе предложение.")]
         self.assertEqual(len(parts), 2)
@@ -311,6 +315,19 @@ class TermTests(RepoTest):
     def test_term_parity(self):
         self.write_pair(ru=GOOD_RU.replace("Попытка использовать", "Затенение и попытка использовать"))
         self.assertIn("TRM003", self.rules(self.check([LESSON_RU])))
+
+    def test_parallel_openers_ignore_inline_code(self):
+        text = GOOD_RU.replace("Попытка использовать переменную после перемещения.",
+                               "`insert` добавляет запись. `get` читает запись. `remove` удаляет запись.")
+        self.write_pair(ru=text)
+        self.assertNotIn("STY008", self.rules(self.check([LESSON_RU]), LESSON_RU))
+
+    def test_term_parity_ignores_link_labels(self):
+        link = "См. [The Rust Reference: Statements](https://doc.rust-lang.org/reference/statements.html)."
+        self.write_pair(ru=GOOD_RU.replace("Попытка использовать", link + " Попытка использовать"),
+                        en=GOOD_EN.replace("Using a variable", link + " Using a variable"))
+        msgs = [f.message for f in self.check([LESSON_RU]).findings if f.rule == "TRM003"]
+        self.assertFalse(any("statement" in m for m in msgs), msgs)
 
 
 class ParityTests(RepoTest):

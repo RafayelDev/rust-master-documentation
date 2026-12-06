@@ -16,7 +16,7 @@ status: draft
 <!-- editorial:begin lessons -->
 | № | Урок | Уровень | Статус |
 |---|---|---|---|
-| 1 | Программы без std | продвинутый | в плане |
-| 2 | embedded-hal и драйверы | продвинутый | в плане |
-| 3 | RTIC и Embassy | продвинутый | в плане |
+| 1 | [Программы без std](01-no-std.md) | продвинутый | на проверке |
+| 2 | [embedded-hal и драйверы](02-embedded-hal.md) | продвинутый | на проверке |
+| 3 | [RTIC и Embassy](03-rtic-and-embassy.md) | продвинутый | на проверке |
 <!-- editorial:end lessons -->

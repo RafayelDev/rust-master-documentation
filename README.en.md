@@ -19,25 +19,25 @@ The table is built from the curriculum. "Written" is the number of lessons that 
 | Chapter | Planned | Written |
 |---|---|---|
 | [00. Foundation](00-FOUNDATION/README.en.md) | 0 | 0 |
-| [01. Introduction](01-INTRODUCTION/README.en.md) | 4 | 1 |
-| [02. Development environment](02-DEVELOPMENT-ENVIRONMENT/README.en.md) | 7 | 0 |
-| [03. Rust fundamentals](03-RUST-FUNDAMENTALS/README.en.md) | 9 | 0 |
-| [04. The ownership system](04-OWNERSHIP-SYSTEM/README.en.md) | 10 | 2 |
-| [05. Data structures](05-DATA-STRUCTURES/README.en.md) | 12 | 0 |
-| [06. Error handling](06-ERROR-HANDLING/README.en.md) | 6 | 0 |
-| [07. Generics and traits](07-GENERICS-AND-TRAITS/README.en.md) | 12 | 0 |
-| [08. Advanced features](08-ADVANCED-FEATURES/README.en.md) | 10 | 0 |
-| [09. Memory and internals](09-MEMORY-AND-INTERNALS/README.en.md) | 7 | 0 |
-| [10. Concurrency and async](10-CONCURRENCY-AND-ASYNC/README.en.md) | 11 | 0 |
-| [11. Unsafe code and FFI](11-UNSAFE-AND-FFI/README.en.md) | 8 | 0 |
-| [12. Cargo and the ecosystem](12-CARGO-AND-ECOSYSTEM/README.en.md) | 10 | 0 |
-| [13. Testing and quality](13-TESTING-AND-QUALITY/README.en.md) | 9 | 0 |
-| [14. Performance](14-PERFORMANCE/README.en.md) | 8 | 0 |
-| [15. Software architecture](15-SOFTWARE-ARCHITECTURE/README.en.md) | 7 | 0 |
-| [16. Specializations](16-SPECIALIZATIONS/README.en.md) | 27 | 0 |
-| [17. Reference](17-REFERENCE/README.en.md) | 9 | 0 |
-| [18. Practice](18-PRACTICE/README.en.md) | 16 | 2 |
-| [19. Appendices](19-APPENDICES/README.en.md) | 7 | 0 |
+| [01. Introduction](01-INTRODUCTION/README.en.md) | 4 | 4 |
+| [02. Development environment](02-DEVELOPMENT-ENVIRONMENT/README.en.md) | 7 | 7 |
+| [03. Rust fundamentals](03-RUST-FUNDAMENTALS/README.en.md) | 9 | 9 |
+| [04. The ownership system](04-OWNERSHIP-SYSTEM/README.en.md) | 10 | 10 |
+| [05. Data structures](05-DATA-STRUCTURES/README.en.md) | 12 | 12 |
+| [06. Error handling](06-ERROR-HANDLING/README.en.md) | 6 | 6 |
+| [07. Generics and traits](07-GENERICS-AND-TRAITS/README.en.md) | 12 | 12 |
+| [08. Advanced features](08-ADVANCED-FEATURES/README.en.md) | 10 | 10 |
+| [09. Memory and internals](09-MEMORY-AND-INTERNALS/README.en.md) | 7 | 7 |
+| [10. Concurrency and async](10-CONCURRENCY-AND-ASYNC/README.en.md) | 11 | 11 |
+| [11. Unsafe code and FFI](11-UNSAFE-AND-FFI/README.en.md) | 8 | 8 |
+| [12. Cargo and the ecosystem](12-CARGO-AND-ECOSYSTEM/README.en.md) | 10 | 10 |
+| [13. Testing and quality](13-TESTING-AND-QUALITY/README.en.md) | 9 | 9 |
+| [14. Performance](14-PERFORMANCE/README.en.md) | 8 | 8 |
+| [15. Software architecture](15-SOFTWARE-ARCHITECTURE/README.en.md) | 7 | 7 |
+| [16. Specializations](16-SPECIALIZATIONS/README.en.md) | 27 | 27 |
+| [17. Reference](17-REFERENCE/README.en.md) | 9 | 9 |
+| [18. Practice](18-PRACTICE/README.en.md) | 16 | 16 |
+| [19. Appendices](19-APPENDICES/README.en.md) | 7 | 7 |
 <!-- editorial:end chapters -->
 
 ## How the project is organized

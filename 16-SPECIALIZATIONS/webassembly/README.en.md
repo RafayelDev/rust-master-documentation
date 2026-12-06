@@ -17,7 +17,7 @@ Compiling to Wasm, JavaScript interop and WASI.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | WebAssembly basics | intermediate | planned |
-| 2 | wasm-bindgen and JavaScript | intermediate | planned |
-| 3 | WASI and Wasm outside the browser | advanced | planned |
+| 1 | [WebAssembly basics](01-wasm-basics.en.md) | intermediate | in review |
+| 2 | [wasm-bindgen and JavaScript](02-wasm-bindgen.en.md) | intermediate | in review |
+| 3 | [WASI and Wasm outside the browser](03-wasi.en.md) | advanced | in review |
 <!-- editorial:end lessons -->

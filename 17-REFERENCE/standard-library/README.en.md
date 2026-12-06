@@ -17,5 +17,5 @@ Where to find a type or function in the standard library.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Map of the standard library | beginner | planned |
+| 1 | [Map of the standard library](01-std-map.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

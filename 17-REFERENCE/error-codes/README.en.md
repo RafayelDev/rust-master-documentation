@@ -17,5 +17,5 @@ The compiler errors beginners meet most often, and how to fix them.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Common compiler errors | beginner | planned |
+| 1 | [Common compiler errors](01-common-error-codes.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

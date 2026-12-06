@@ -16,5 +16,5 @@ status: draft
 <!-- editorial:begin lessons -->
 | № | Урок | Уровень | Статус |
 |---|---|---|---|
-| 1 | Флаги rustc | средний | в плане |
+| 1 | [Флаги rustc](01-rustc-flags.md) | средний | на проверке |
 <!-- editorial:end lessons -->

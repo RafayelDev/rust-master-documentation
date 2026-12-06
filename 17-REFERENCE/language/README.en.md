@@ -17,5 +17,5 @@ The language syntax in compact form: for lookup, not for first reading.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Syntax on one page | beginner | planned |
+| 1 | [Syntax on one page](01-syntax-reference.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

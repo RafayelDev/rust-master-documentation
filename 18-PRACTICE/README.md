@@ -16,8 +16,8 @@ status: draft
 <!-- editorial:begin lessons -->
 | Раздел | В плане | Написано |
 |---|---|---|
-| [Упражнения](exercises/README.md) | 6 | 1 |
-| [Решения](solutions/README.md) | 2 | 1 |
+| [Упражнения](exercises/README.md) | 6 | 6 |
+| [Решения](solutions/README.md) | 2 | 2 |
 | [Примеры кода](code-examples/README.md) | 0 | 0 |
-| [Проекты](projects/README.md) | 8 | 0 |
+| [Проекты](projects/README.md) | 8 | 8 |
 <!-- editorial:end lessons -->

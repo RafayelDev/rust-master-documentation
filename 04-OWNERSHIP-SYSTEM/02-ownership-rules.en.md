@@ -6,7 +6,7 @@ level: beginner
 status: review
 prerequisites: [stack-and-heap]
 edition: 2024
-source_hash: "850bf3ee04f2"
+source_hash: "4cdfaef8f1d1"
 ---
 
 # Ownership rules
@@ -142,7 +142,7 @@ println!("{x} {y}");
 5 5
 ```
 
-An `i32` lives entirely on the stack and owns no resources on the heap. Copying it is as cheap as moving it, and there is no risk of a double free. Such types implement the `Copy` trait: assignment copies them and the original variable stays valid. This covers all integer and floating-point types, `bool`, `char`, and tuples and arrays made of such types. `Copy` and `Clone` are covered in detail in the next lesson of the chapter, "Move, Copy and Clone".
+An `i32` lives entirely on the stack and owns no resources on the heap. Copying it is as cheap as moving it, and there is no risk of a double free. Such types implement the `Copy` trait: assignment copies them and the original variable stays valid. This covers all integer and floating-point types, `bool`, `char`, and tuples and arrays made of such types. `Copy` and `Clone` are covered in detail in the next lesson of the chapter, [Move, Copy and Clone](03-move-copy-clone.en.md).
 
 ## Common mistakes
 

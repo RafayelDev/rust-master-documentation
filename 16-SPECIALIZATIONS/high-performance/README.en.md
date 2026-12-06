@@ -17,7 +17,7 @@ Parallel algorithms, GPU computing and numerics.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Parallel computing patterns | advanced | planned |
-| 2 | GPU computing | advanced | planned |
-| 3 | Numerics and precision | advanced | planned |
+| 1 | [Parallel computing patterns](01-parallel-patterns.en.md) | advanced | in review |
+| 2 | [GPU computing](02-gpu-computing.en.md) | advanced | in review |
+| 3 | [Numerics and precision](03-numerics.en.md) | advanced | in review |
 <!-- editorial:end lessons -->

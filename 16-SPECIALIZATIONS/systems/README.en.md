@@ -17,7 +17,7 @@ Command-line tools, files, processes and operating-system interfaces.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | A command-line tool with clap | intermediate | planned |
-| 2 | Files, directories and processes | intermediate | planned |
-| 3 | Signals, environment and platform-specific code | advanced | planned |
+| 1 | [A command-line tool with clap](01-cli-with-clap.en.md) | intermediate | in review |
+| 2 | [Files, directories and processes](02-files-and-processes.en.md) | intermediate | in review |
+| 3 | [Signals, environment and platform-specific code](03-os-interfaces.en.md) | advanced | in review |
 <!-- editorial:end lessons -->

@@ -16,5 +16,5 @@ status: draft
 <!-- editorial:begin lessons -->
 | № | Урок | Уровень | Статус |
 |---|---|---|---|
-| 1 | Ключевые слова Rust | начальный | в плане |
+| 1 | [Ключевые слова Rust](01-keywords-reference.md) | начальный | на проверке |
 <!-- editorial:end lessons -->

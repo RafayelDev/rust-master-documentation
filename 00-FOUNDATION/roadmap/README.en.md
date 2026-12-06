@@ -32,9 +32,9 @@ The required base for every route. It takes longer than any specialization, and 
 5. [Data structures](../../05-DATA-STRUCTURES/README.en.md)
 6. [Error handling](../../06-ERROR-HANDLING/README.en.md)
 7. [Generics and traits](../../07-GENERICS-AND-TRAITS/README.en.md)
-8. Exercises: fundamentals (planned)
+8. [Exercises: fundamentals](../../18-PRACTICE/exercises/01-exercises-fundamentals.en.md)
 9. [Exercises: ownership and borrowing](../../18-PRACTICE/exercises/02-exercises-ownership.en.md)
-10. Project: a file search tool (planned)
+10. [Project: a file search tool](../../18-PRACTICE/projects/01-project-text-search.en.md)
 <!-- editorial:end track:core -->
 
 ## Speeding up an existing program
@@ -42,18 +42,18 @@ The required base for every route. It takes longer than any specialization, and 
 Goal: rewrite a slow part of a Python, JavaScript or Java program in Rust and plug it back in. Measure first, rewrite second: without a profiler it is easy to spend a week on code that took two percent of the run time.
 
 <!-- editorial:begin track:speed -->
-1. Measure first: profiling (planned)
-2. Rewriting a hot path in Rust: a method (planned)
-3. Zero-cost abstractions in practice (planned)
-4. Memory layout: size, alignment, repr (planned)
-5. Fewer allocations (planned)
-6. Iterators, loops and auto-vectorization (planned)
-7. Data parallelism with Rayon (planned)
-8. Rust from Python (PyO3), Node.js and other languages (planned)
-9. LTO, codegen-units and PGO (planned)
-10. Benchmarks with criterion (planned)
-11. Project: speed up a Python module with PyO3 (planned)
-12. Migrating a codebase to Rust incrementally (planned)
+1. [Measure first: profiling](../../14-PERFORMANCE/01-measure-first.en.md)
+2. [Rewriting a hot path in Rust: a method](../../14-PERFORMANCE/07-rewriting-hot-paths.en.md)
+3. [Zero-cost abstractions in practice](../../09-MEMORY-AND-INTERNALS/02-zero-cost-abstractions.en.md)
+4. [Memory layout: size, alignment, repr](../../09-MEMORY-AND-INTERNALS/01-memory-layout.en.md)
+5. [Fewer allocations](../../14-PERFORMANCE/02-fewer-allocations.en.md)
+6. [Iterators, loops and auto-vectorization](../../14-PERFORMANCE/04-iterators-and-vectorization.en.md)
+7. [Data parallelism with Rayon](../../10-CONCURRENCY-AND-ASYNC/07-rayon.en.md)
+8. [Rust from Python (PyO3), Node.js and other languages](../../11-UNSAFE-AND-FFI/08-rust-from-other-languages.en.md)
+9. [LTO, codegen-units and PGO](../../14-PERFORMANCE/06-release-optimizations.en.md)
+10. [Benchmarks with criterion](../../13-TESTING-AND-QUALITY/06-benchmarks.en.md)
+11. [Project: speed up a Python module with PyO3](../../18-PRACTICE/projects/06-project-python-extension.en.md)
+12. [Migrating a codebase to Rust incrementally](../../15-SOFTWARE-ARCHITECTURE/07-incremental-migration.en.md)
 <!-- editorial:end track:speed -->
 
 ## Backend development
@@ -63,14 +63,14 @@ Goal: build and maintain HTTP services. The route goes through threads and async
 <!-- editorial:begin track:backend -->
 1. [Cargo and the ecosystem](../../12-CARGO-AND-ECOSYSTEM/README.en.md)
 2. [Testing and quality](../../13-TESTING-AND-QUALITY/README.en.md)
-3. Threads (planned)
-4. Mutex, RwLock and Arc (planned)
-5. Send and Sync (planned)
-6. async/await basics (planned)
-7. Tokio in practice (planned)
-8. Cancellation, timeouts, select and backpressure (planned)
+3. [Threads](../../10-CONCURRENCY-AND-ASYNC/01-threads.en.md)
+4. [Mutex, RwLock and Arc](../../10-CONCURRENCY-AND-ASYNC/04-shared-state.en.md)
+5. [Send and Sync](../../10-CONCURRENCY-AND-ASYNC/05-send-and-sync.en.md)
+6. [async/await basics](../../10-CONCURRENCY-AND-ASYNC/08-async-basics.en.md)
+7. [Tokio in practice](../../10-CONCURRENCY-AND-ASYNC/10-tokio.en.md)
+8. [Cancellation, timeouts, select and backpressure](../../10-CONCURRENCY-AND-ASYNC/11-async-patterns.en.md)
 9. [Backend development](../../16-SPECIALIZATIONS/backend/README.en.md)
-10. Project: an async chat with Tokio (planned)
+10. [Project: an async chat with Tokio](../../18-PRACTICE/projects/05-project-async-chat.en.md)
 11. [Software architecture](../../15-SOFTWARE-ARCHITECTURE/README.en.md)
 <!-- editorial:end track:backend -->
 
@@ -84,7 +84,7 @@ Goal: fast, reliable command-line tools and system programs. You will need to un
 3. [Systems programming and CLI](../../16-SPECIALIZATIONS/systems/README.en.md)
 4. [Memory and internals](../../09-MEMORY-AND-INTERNALS/README.en.md)
 5. [Unsafe code and FFI](../../11-UNSAFE-AND-FFI/README.en.md)
-6. Project: a key-value store (planned)
+6. [Project: a key-value store](../../18-PRACTICE/projects/03-project-key-value-store.en.md)
 <!-- editorial:end track:systems -->
 
 ## Game development
@@ -93,10 +93,10 @@ Goal: games and interactive graphics. The main topic of this route is data layou
 
 <!-- editorial:begin track:gamedev -->
 1. [Advanced features](../../08-ADVANCED-FEATURES/README.en.md)
-2. Data and the CPU cache (planned)
-3. Measure first: profiling (planned)
+2. [Data and the CPU cache](../../14-PERFORMANCE/03-data-oriented-design.en.md)
+3. [Measure first: profiling](../../14-PERFORMANCE/01-measure-first.en.md)
 4. [Game development](../../16-SPECIALIZATIONS/game-development/README.en.md)
-5. Project: Conway's Game of Life in the browser with Wasm (planned)
+5. [Project: Conway's Game of Life in the browser with Wasm](../../18-PRACTICE/projects/07-project-wasm-life.en.md)
 <!-- editorial:end track:gamedev -->
 
 ## Embedded systems
@@ -106,9 +106,9 @@ Goal: program microcontrollers without an operating system. You will need the ch
 <!-- editorial:begin track:embedded -->
 1. [Memory and internals](../../09-MEMORY-AND-INTERNALS/README.en.md)
 2. [Unsafe code and FFI](../../11-UNSAFE-AND-FFI/README.en.md)
-3. Cross-compilation (planned)
+3. [Cross-compilation](../../12-CARGO-AND-ECOSYSTEM/10-cross-compilation.en.md)
 4. [Embedded systems](../../16-SPECIALIZATIONS/embedded/README.en.md)
-5. Project: blinking an LED on a microcontroller (planned)
+5. [Project: blinking an LED on a microcontroller](../../18-PRACTICE/projects/08-project-embedded-blink.en.md)
 <!-- editorial:end track:embedded -->
 
 ## WebAssembly
@@ -118,8 +118,8 @@ Goal: run Rust code in the browser and in WASI runtimes. A short route with one 
 <!-- editorial:begin track:wasm -->
 1. [Cargo and the ecosystem](../../12-CARGO-AND-ECOSYSTEM/README.en.md)
 2. [WebAssembly](../../16-SPECIALIZATIONS/webassembly/README.en.md)
-3. Binary size (planned)
-4. Project: Conway's Game of Life in the browser with Wasm (planned)
+3. [Binary size](../../14-PERFORMANCE/08-binary-size.en.md)
+4. [Project: Conway's Game of Life in the browser with Wasm](../../18-PRACTICE/projects/07-project-wasm-life.en.md)
 <!-- editorial:end track:wasm -->
 
 ## Data and machine learning
@@ -127,13 +127,13 @@ Goal: run Rust code in the browser and in WASI runtimes. A short route with one 
 Goal: process large datasets and plug Rust into Python pipelines. The route overlaps a lot with speeding up programs, but adds parallel processing and libraries for tables and arrays.
 
 <!-- editorial:begin track:data -->
-1. Data parallelism with Rayon (planned)
-2. Measure first: profiling (planned)
-3. Data and the CPU cache (planned)
-4. Rust from Python (PyO3), Node.js and other languages (planned)
+1. [Data parallelism with Rayon](../../10-CONCURRENCY-AND-ASYNC/07-rayon.en.md)
+2. [Measure first: profiling](../../14-PERFORMANCE/01-measure-first.en.md)
+3. [Data and the CPU cache](../../14-PERFORMANCE/03-data-oriented-design.en.md)
+4. [Rust from Python (PyO3), Node.js and other languages](../../11-UNSAFE-AND-FFI/08-rust-from-other-languages.en.md)
 5. [Data and machine learning](../../16-SPECIALIZATIONS/data-and-ml/README.en.md)
 6. [High-performance computing](../../16-SPECIALIZATIONS/high-performance/README.en.md)
-7. Project: speed up a Python module with PyO3 (planned)
+7. [Project: speed up a Python module with PyO3](../../18-PRACTICE/projects/06-project-python-extension.en.md)
 <!-- editorial:end track:data -->
 
 ## Networking and security
@@ -143,8 +143,8 @@ Goal: network services and security-sensitive software. Besides async and FFI, t
 <!-- editorial:begin track:security -->
 1. [Concurrency and async](../../10-CONCURRENCY-AND-ASYNC/README.en.md)
 2. [Unsafe code and FFI](../../11-UNSAFE-AND-FFI/README.en.md)
-3. Fuzzing (planned)
-4. Property testing with proptest (planned)
+3. [Fuzzing](../../13-TESTING-AND-QUALITY/05-fuzzing.en.md)
+4. [Property testing with proptest](../../13-TESTING-AND-QUALITY/04-property-testing.en.md)
 5. [Networking and security](../../16-SPECIALIZATIONS/networking-and-security/README.en.md)
-6. Project: a multithreaded HTTP server (planned)
+6. [Project: a multithreaded HTTP server](../../18-PRACTICE/projects/04-project-http-server.en.md)
 <!-- editorial:end track:security -->

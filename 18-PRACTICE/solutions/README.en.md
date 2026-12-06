@@ -17,6 +17,6 @@ Solutions to the exercises, with the reasoning behind each choice.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Solutions: fundamentals | beginner | planned |
+| 1 | [Solutions: fundamentals](01-solutions-fundamentals.en.md) | beginner | in review |
 | 2 | [Solutions: ownership and borrowing](02-solutions-ownership.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

@@ -17,12 +17,12 @@ Short reference pages: syntax, standard library, Cargo, compiler, attributes, ke
 <!-- editorial:begin lessons -->
 | Section | Planned | Written |
 |---|---|---|
-| [Language](language/README.en.md) | 1 | 0 |
-| [Standard library](standard-library/README.en.md) | 1 | 0 |
-| [Cargo](cargo/README.en.md) | 2 | 0 |
-| [Compiler](compiler/README.en.md) | 1 | 0 |
-| [Attributes](attributes/README.en.md) | 1 | 0 |
-| [Keywords](keywords/README.en.md) | 1 | 0 |
-| [Standard macros](macros/README.en.md) | 1 | 0 |
-| [Error codes](error-codes/README.en.md) | 1 | 0 |
+| [Language](language/README.en.md) | 1 | 1 |
+| [Standard library](standard-library/README.en.md) | 1 | 1 |
+| [Cargo](cargo/README.en.md) | 2 | 2 |
+| [Compiler](compiler/README.en.md) | 1 | 1 |
+| [Attributes](attributes/README.en.md) | 1 | 1 |
+| [Keywords](keywords/README.en.md) | 1 | 1 |
+| [Standard macros](macros/README.en.md) | 1 | 1 |
+| [Error codes](error-codes/README.en.md) | 1 | 1 |
 <!-- editorial:end lessons -->

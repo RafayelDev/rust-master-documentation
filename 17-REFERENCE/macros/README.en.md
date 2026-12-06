@@ -17,5 +17,5 @@ Standard library macros: `println!`, `vec!`, `assert!` and others.
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Standard library macros | beginner | planned |
+| 1 | [Standard library macros](01-std-macros.en.md) | beginner | in review |
 <!-- editorial:end lessons -->

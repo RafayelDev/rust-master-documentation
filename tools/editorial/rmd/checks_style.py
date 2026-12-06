@@ -97,6 +97,10 @@ def check_style(ctx: Context, doc: Document) -> None:
         for line, s in group:
             w = words(s)
             first = w[0].lower() if w else ""
+            if first == "0":
+                # Inline code is replaced by "0" in prose text; sentences that
+                # open with different identifiers (`insert`, `get`) are not monotone.
+                first = ""
             if first and first == prev:
                 run += 1
                 if run == 3:

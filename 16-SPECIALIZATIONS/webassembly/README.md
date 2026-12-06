@@ -16,7 +16,7 @@ status: draft
 <!-- editorial:begin lessons -->
 | № | Урок | Уровень | Статус |
 |---|---|---|---|
-| 1 | Основы WebAssembly | средний | в плане |
-| 2 | wasm-bindgen и JavaScript | средний | в плане |
-| 3 | WASI и Wasm вне браузера | продвинутый | в плане |
+| 1 | [Основы WebAssembly](01-wasm-basics.md) | средний | на проверке |
+| 2 | [wasm-bindgen и JavaScript](02-wasm-bindgen.md) | средний | на проверке |
+| 3 | [WASI и Wasm вне браузера](03-wasi.md) | продвинутый | на проверке |
 <!-- editorial:end lessons -->

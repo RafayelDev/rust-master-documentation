@@ -16,5 +16,5 @@ status: draft
 <!-- editorial:begin lessons -->
 | № | Урок | Уровень | Статус |
 |---|---|---|---|
-| 1 | Атрибуты | средний | в плане |
+| 1 | [Атрибуты](01-attributes-reference.md) | средний | на проверке |
 <!-- editorial:end lessons -->

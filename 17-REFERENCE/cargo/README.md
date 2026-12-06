@@ -16,6 +16,6 @@ status: draft
 <!-- editorial:begin lessons -->
 | № | Урок | Уровень | Статус |
 |---|---|---|---|
-| 1 | Команды Cargo | начальный | в плане |
-| 2 | Поля Cargo.toml | начальный | в плане |
+| 1 | [Команды Cargo](01-cargo-commands.md) | начальный | на проверке |
+| 2 | [Поля Cargo.toml](02-cargo-manifest.md) | начальный | на проверке |
 <!-- editorial:end lessons -->

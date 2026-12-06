@@ -17,11 +17,11 @@ How data is laid out in memory, what abstractions compile to and how the compile
 <!-- editorial:begin lessons -->
 | # | Lesson | Level | Status |
 |---|---|---|---|
-| 1 | Memory layout: size, alignment, repr | intermediate | planned |
-| 2 | Zero-cost abstractions in practice | intermediate | planned |
-| 3 | Monomorphization and dynamic dispatch | intermediate | planned |
-| 4 | Niche optimization and the size of Option | advanced | planned |
-| 5 | Drop order and memory leaks | advanced | planned |
-| 6 | Allocators | advanced | planned |
-| 7 | How Rust compiles: HIR, MIR, LLVM | advanced | planned |
+| 1 | [Memory layout: size, alignment, repr](01-memory-layout.en.md) | intermediate | in review |
+| 2 | [Zero-cost abstractions in practice](02-zero-cost-abstractions.en.md) | intermediate | in review |
+| 3 | [Monomorphization and dynamic dispatch](03-monomorphization-and-dispatch.en.md) | intermediate | in review |
+| 4 | [Niche optimization and the size of Option](04-niche-optimization.en.md) | advanced | in review |
+| 5 | [Drop order and memory leaks](05-drop-order-and-leaks.en.md) | advanced | in review |
+| 6 | [Allocators](06-allocators.en.md) | advanced | in review |
+| 7 | [How Rust compiles: HIR, MIR, LLVM](07-compilation-pipeline.en.md) | advanced | in review |
 <!-- editorial:end lessons -->

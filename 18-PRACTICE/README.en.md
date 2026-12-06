@@ -17,8 +17,8 @@ Exercises for each chapter, solutions, code examples and projects.
 <!-- editorial:begin lessons -->
 | Section | Planned | Written |
 |---|---|---|
-| [Exercises](exercises/README.en.md) | 6 | 1 |
-| [Solutions](solutions/README.en.md) | 2 | 1 |
+| [Exercises](exercises/README.en.md) | 6 | 6 |
+| [Solutions](solutions/README.en.md) | 2 | 2 |
 | [Code examples](code-examples/README.en.md) | 0 | 0 |
-| [Projects](projects/README.en.md) | 8 | 0 |
+| [Projects](projects/README.en.md) | 8 | 8 |
 <!-- editorial:end lessons -->

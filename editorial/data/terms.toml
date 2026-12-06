@@ -260,8 +260,8 @@ definition_en = "The memory region for data whose size or lifetime is unknown at
 [[term]]
 ru = "выделение памяти"
 en = "allocation"
-ru_match = "выделени\\w* памяти|выделя\\w* памят\\w*"
-en_match = "\\ballocat\\w*"
+ru_match = "выдел\\w* памят\\w*|памят\\w*, выделенн\\w*"
+en_match = "\\ballocat(?!or)\\w*"
 forbidden_ru = ["аллоцир\\w*", "\\bаллокаци\\w*"]
 note = "Слово «аллокатор» (allocator) допустимо."
 lesson = "stack-and-heap"

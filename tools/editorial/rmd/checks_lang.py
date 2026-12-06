@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from .context import Context
-from .markdown import Document, words
+from .markdown import Document, strip_inline_markup, words
 
 
 # ---------------------------------------------------------------- terminology
@@ -65,6 +65,15 @@ def term_usage(ctx: Context, doc: Document) -> dict[str, int]:
 
 
 # --------------------------------------------------------------------- parity
+def _without_link_labels(block) -> str:
+    text = block.text
+    for link in block.links:
+        label = strip_inline_markup(link.text)
+        if label:
+            text = text.replace(label, " ", 1)
+    return text
+
+
 _BEGIN = re.compile(r"^\s*<!--\s*editorial:begin\s+\S+\s*-->\s*$")
 _END = re.compile(r"^\s*<!--\s*editorial:end\s+\S+\s*-->\s*$")
 
@@ -217,9 +226,10 @@ def check_parity(ctx: Context, ru: Document | None, en: Document | None, ru_rel:
         if not lo <= ratio <= hi:
             ctx.emit(en, "PAR007", 1, f"слов RU {rw}, EN {ew}, отношение {ratio:.2f} (норма {lo}–{hi})")
 
-    # TRM003 term parity
-    rtext = "\n".join(b.text for b in ru.prose_blocks(("para", "list", "quote", "heading", "table")))
-    etext = "\n".join(b.text for b in en.prose_blocks(("para", "list", "quote", "heading", "table")))
+    # TRM003 term parity. Link labels are skipped: titles of English sources
+    # («The Rust Reference: Statements») stay untranslated in both versions.
+    rtext = "\n".join(_without_link_labels(b) for b in ru.prose_blocks(("para", "list", "quote", "heading", "table")))
+    etext = "\n".join(_without_link_labels(b) for b in en.prose_blocks(("para", "list", "quote", "heading", "table")))
     for t in cfg.terms:
         if not t.get("parity", True):
             continue

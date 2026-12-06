@@ -16,12 +16,12 @@ status: draft
 <!-- editorial:begin lessons -->
 | Раздел | В плане | Написано |
 |---|---|---|
-| [Язык](language/README.md) | 1 | 0 |
-| [Стандартная библиотека](standard-library/README.md) | 1 | 0 |
-| [Cargo](cargo/README.md) | 2 | 0 |
-| [Компилятор](compiler/README.md) | 1 | 0 |
-| [Атрибуты](attributes/README.md) | 1 | 0 |
-| [Ключевые слова](keywords/README.md) | 1 | 0 |
-| [Макросы стандартной библиотеки](macros/README.md) | 1 | 0 |
-| [Коды ошибок](error-codes/README.md) | 1 | 0 |
+| [Язык](language/README.md) | 1 | 1 |
+| [Стандартная библиотека](standard-library/README.md) | 1 | 1 |
+| [Cargo](cargo/README.md) | 2 | 2 |
+| [Компилятор](compiler/README.md) | 1 | 1 |
+| [Атрибуты](attributes/README.md) | 1 | 1 |
+| [Ключевые слова](keywords/README.md) | 1 | 1 |
+| [Макросы стандартной библиотеки](macros/README.md) | 1 | 1 |
+| [Коды ошибок](error-codes/README.md) | 1 | 1 |
 <!-- editorial:end lessons -->
