@@ -6,7 +6,7 @@ level: advanced
 status: review
 prerequisites: [profiles-and-build-config, build-scripts]
 edition: 2024
-source_hash: "b62ebaed9ab3"
+source_hash: "701013d57388"
 ---
 
 # Cross-compilation
@@ -85,14 +85,21 @@ println!("указатель: {} бит", usize::BITS);
 println!("каталог: {}", config_dir());
 ```
 
-```output
+```text
+# Windows x86_64
 ОС: windows
 архитектура: x86_64
 указатель: 64 бит
 каталог: %APPDATA%
+
+# Linux x86_64
+ОС: linux
+архитектура: x86_64
+указатель: 64 бит
+каталог: ~/.config
 ```
 
-The output above was produced by the check on Windows x86_64; on another machine it will differ. The key point is that `#[cfg(...)]` discards the unneeded branch at compile time, and `std::env::consts` reports the platform the program was built for, not the build machine.
+The output depends on the platform, so two real runs are shown above: on Windows and on Linux (in CI). This example is compiled by the check, but its output isn't compared. What matters is that `#[cfg(...)]` discards the unneeded branch at compile time, and `std::env::consts` reports the platform the program was built for, not the build machine.
 
 ## Common mistakes
 
